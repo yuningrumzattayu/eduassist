@@ -1,0 +1,13 @@
+const router = require('express').Router();
+const auth = require('../middlewares/authentication');
+const authorize = require('../middlewares/authorization');
+const controller = require('../controllers/applicationController');
+router.use(auth);
+router.get('/', controller.list);
+router.post('/', authorize('STUDENT'), controller.create);
+router.get('/:id', controller.detail);
+router.patch('/:id', authorize('STUDENT'), controller.update);
+router.patch('/:id/resubmit', authorize('STUDENT'), controller.resubmit);
+router.patch('/:id/verify', authorize('OPERATOR'), controller.verify);
+router.patch('/:id/revise', authorize('OPERATOR'), controller.revise);
+module.exports = router;
