@@ -1,5 +1,6 @@
 const { Op, UniqueConstraintError } = require('sequelize');
-const { sequelize, Student, Application, Document } = require('../models');
+const { sequelize, Student, Application, Document, Assessment } = require('../models');
+const scoringService = require('./scoringService');
 const httpError = require('../helpers/httpError');
 
 const studentInclude = { association: 'student', attributes: ['id', 'nisn', 'className', 'address'], include: [{ association: 'user', attributes: ['id', 'name', 'email'] }] };
@@ -69,9 +70,13 @@ async function change(id, user, action, data = {}) {
           if (!doc || !doc.fileName.trim()) throw httpError(400, 'Dokumen SKTM wajib tersedia');
           const required = ['academicYear', 'monthlyIncome', 'familyMembers', 'dependents', 'employmentStatus', 'housingStatus'];
           if (required.some(key => application[key] == null || String(application[key]).trim() === '')) throw httpError(400, 'Data pengajuan belum lengkap');
+          const existing = await Assessment.findOne({ where: { applicationId: application.id }, transaction });
+          if (existing) throw httpError(409, 'Penilaian sudah tersedia');
+          const { priority, ...scores } = scoringService.calculateScore(application);
+          await Assessment.create({ applicationId: application.id, ...scores }, { transaction });
         }
         await application.update({
-          status: action === 'verify' ? 'VERIFIED' : 'NEEDS_REVISION',
+          status: action === 'verify' ? 'ASSESSED' : 'NEEDS_REVISION',
           verifiedBy: user.id, verifiedAt: new Date(),
           verificationNotes: action === 'revise' ? data.verificationNotes : null,
         }, { transaction });

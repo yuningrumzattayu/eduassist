@@ -2,7 +2,11 @@
 
 EduAssist adalah aplikasi manajemen pengajuan bantuan pendidikan untuk sekolah dengan lebih dari 1.000 siswa. Aplikasi ini dirancang untuk mendigitalisasi administrasi, verifikasi dokumen, dan penilaian awal sebelum survei rumah.
 
-Phase 02 menyediakan enam tabel PostgreSQL, model Sequelize, dan data demo untuk meninjau pengajuan sebelum verifikasi. Endpoint yang tersedia tetap `GET /api/v1/health`. Schema, kredensial demo, dan panduan DBeaver tersedia di [dokumentasi database](docs/DATABASE.md).
+Phase 02 menyediakan enam tabel PostgreSQL, model Sequelize, dan data demo untuk meninjau pengajuan sebelum verifikasi. Schema, kredensial demo, dan panduan DBeaver tersedia di [dokumentasi database](docs/DATABASE.md).
+
+Phase 04 menambahkan pengelolaan pengajuan dan profil siswa. Kontrak request dan daftar endpoint tersedia di [panduan API pengajuan](docs/APPLICATIONS_API.md).
+
+Phase 05 menambahkan scoring, ranking, dan rekomendasi. Aturan demonstrasi serta petunjuk backfill pengajuan lama tersedia di [SCORING.md](docs/SCORING.md).
 
 ## Pendekatan
 
@@ -136,7 +140,7 @@ eduassist/
 ## Keterbatasan Phase 02
 
 - Seeder menyiapkan metadata SKTM sintetis. Pengajuan awal berstatus `SUBMITTED`; tahap verifikasi dan penilaian menunggu implementasi workflow.
-- Belum ada authentication, authorization, upload dokumen, workflow pengajuan, scoring, survei, keputusan akhir, atau frontend.
+- Login, authorization, workflow awal pengajuan, scoring, dan rekomendasi telah tersedia. Upload dokumen, survei, keputusan akhir, dan frontend belum tersedia.
 - Aturan scoring, state machine final, permission matrix, dan kebijakan dokumen masih memerlukan keputusan bisnis.
 - Deployment publik tidak disiapkan karena tidak diwajibkan oleh take-home test.
 

@@ -1,6 +1,6 @@
 const request = require('supertest');
 const app = require('../app');
-const { sequelize, User, Student, Application, Document } = require('../models');
+const { sequelize, User, Student, Application, Document, Assessment } = require('../models');
 const config = require('../config/config');
 const { signToken } = require('../helpers/jwt');
 
@@ -27,6 +27,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   if (applicationIds.length) {
+    await Assessment.destroy({ where: { applicationId: applicationIds } });
     await Document.destroy({ where: { applicationId: applicationIds } });
     await Application.destroy({ where: { id: applicationIds } });
   }
@@ -69,7 +70,7 @@ test('pengajuan, daftar, revisi, perbaikan, resubmit, dan verifikasi', async () 
   expect((await request(app).patch('/api/v1/applications/' + application.id + '/resubmit').set(auth(studentToken))).body.data.application.status).toBe('SUBMITTED');
   const verified = await request(app).patch('/api/v1/applications/' + application.id + '/verify').set(auth(operatorToken));
   expect(verified.status).toBe(200);
-  expect(verified.body.data.application.status).toBe('VERIFIED');
+  expect(verified.body.data.application.status).toBe('ASSESSED');
   expect(verified.body.data.application.verifiedBy).toBe(users[2].id);
   expect(verified.body.data.application.verifiedAt).toBeTruthy();
   expect((await request(app).patch('/api/v1/applications/' + application.id + '/verify').set(auth(operatorToken))).status).toBe(409);
