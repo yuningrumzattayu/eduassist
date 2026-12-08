@@ -8,6 +8,8 @@ Phase 04 menambahkan pengelolaan pengajuan dan profil siswa. Kontrak request dan
 
 Phase 05 menambahkan scoring, ranking, dan rekomendasi. Aturan demonstrasi serta petunjuk backfill pengajuan lama tersedia di [SCORING.md](docs/SCORING.md).
 
+Phase 06 menambahkan pencatatan survei, keputusan akhir, dan ringkasan dashboard. Lihat [kontrak API survei dan dashboard](docs/SURVEY_DASHBOARD_API.md).
+
 ## Pendekatan
 
 - Backend berbentuk layered monolith dengan REST API di bawah `/api/v1`.
@@ -140,7 +142,7 @@ eduassist/
 ## Keterbatasan Phase 02
 
 - Seeder menyiapkan metadata SKTM sintetis. Pengajuan awal berstatus `SUBMITTED`; tahap verifikasi dan penilaian menunggu implementasi workflow.
-- Login, authorization, workflow awal pengajuan, scoring, dan rekomendasi telah tersedia. Upload dokumen, survei, keputusan akhir, dan frontend belum tersedia.
+- Login, authorization, pengajuan, scoring, survei, keputusan akhir, dan ringkasan dashboard telah tersedia. Dokumen masih menggunakan metadata simulasi dan frontend belum tersedia.
 - Aturan scoring, state machine final, permission matrix, dan kebijakan dokumen masih memerlukan keputusan bisnis.
 - Deployment publik tidak disiapkan karena tidak diwajibkan oleh take-home test.
 
