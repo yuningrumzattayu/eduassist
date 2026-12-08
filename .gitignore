@@ -1,0 +1,24 @@
+# Dependencies
+**/node_modules/
+
+# Environment files (keep templates)
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Test and runtime output
+**/coverage/
+*.log
+npm-debug.log*
+
+# Local OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Company take-home document is kept locally only
+docs/Take Home Test.pdf

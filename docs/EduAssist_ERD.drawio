@@ -1,0 +1,236 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="EduAssist ERD" id="eduassist-erd">
+    <mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" page="1" pageWidth="1450" pageHeight="1080" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="EduAssist  /  Entity Relationship Diagram" style="text;html=1;fontSize=30;fontStyle=1;align=left;fontColor=#14283F;" vertex="1" parent="1">
+          <mxGeometry x="65" y="25" width="1250" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="POSTGRESQL  •  SEQUELIZE  •  MVP DATA MODEL  /  v1.0" style="text;html=1;fontSize=14;align=left;fontColor=#52677B;" vertex="1" parent="1">
+          <mxGeometry x="65" y="75" width="1250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="users" style="swimlane;html=1;startSize=34;horizontal=1;rounded=1;arcSize=8;fillColor=#245B91;swimlaneFillColor=#FFFFFF;strokeColor=#245B91;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="65" y="145" width="340" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="users0" value="PK  id : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="users">
+          <mxGeometry x="0" y="34" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users1" value="name : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="users">
+          <mxGeometry x="0" y="57" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users2" value="email : VARCHAR [UQ]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="users">
+          <mxGeometry x="0" y="80" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users3" value="password : VARCHAR (hash)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="users">
+          <mxGeometry x="0" y="103" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users4" value="role : ENUM" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="users">
+          <mxGeometry x="0" y="126" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users5" value="created_at : TIMESTAMP" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="users">
+          <mxGeometry x="0" y="149" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="users6" value="updated_at : TIMESTAMP" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="users">
+          <mxGeometry x="0" y="172" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="students" value="students" style="swimlane;html=1;startSize=34;horizontal=1;rounded=1;arcSize=8;fillColor=#245B91;swimlaneFillColor=#FFFFFF;strokeColor=#245B91;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="65" y="445" width="340" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="students0" value="PK  id : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="students">
+          <mxGeometry x="0" y="34" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="students1" value="FK  user_id : INTEGER [UQ]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="students">
+          <mxGeometry x="0" y="57" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="students2" value="nisn : VARCHAR(10) [UQ]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="students">
+          <mxGeometry x="0" y="80" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="students3" value="class_name : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="students">
+          <mxGeometry x="0" y="103" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="students4" value="address : TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="students">
+          <mxGeometry x="0" y="126" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="students5" value="created_at : TIMESTAMP" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="students">
+          <mxGeometry x="0" y="149" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="students6" value="updated_at : TIMESTAMP" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="students">
+          <mxGeometry x="0" y="172" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications" value="applications" style="swimlane;html=1;startSize=34;horizontal=1;rounded=1;arcSize=8;fillColor=#126B65;swimlaneFillColor=#FFFFFF;strokeColor=#126B65;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="490" y="145" width="340" height="448" as="geometry" />
+        </mxCell>
+        <mxCell id="applications0" value="PK  id : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="34" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications1" value="FK  student_id : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="57" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications2" value="academic_year : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="80" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications3" value="monthly_income : BIGINT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="103" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications4" value="family_members : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="126" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications5" value="dependents : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="149" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications6" value="employment_status : ENUM" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="172" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications7" value="housing_status : ENUM" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="195" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications8" value="status : ENUM" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="218" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications9" value="FK  verified_by : INTEGER [NULL]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="241" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications10" value="verification_notes : TEXT [NULL]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="264" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications11" value="verified_at : TIMESTAMP [NULL]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="287" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications12" value="FK  decided_by : INTEGER [NULL]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="310" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications13" value="decision_notes : TEXT [NULL]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="333" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications14" value="decided_at : TIMESTAMP [NULL]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="356" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications15" value="created_at : TIMESTAMP" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="379" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications16" value="updated_at : TIMESTAMP" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="402" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="applications17" value="UQ (student_id, academic_year)" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="applications">
+          <mxGeometry x="0" y="425" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="documents" value="documents" style="swimlane;html=1;startSize=34;horizontal=1;rounded=1;arcSize=8;fillColor=#68539A;swimlaneFillColor=#FFFFFF;strokeColor=#68539A;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="950" y="145" width="340" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="documents0" value="PK  id : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="documents">
+          <mxGeometry x="0" y="34" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="documents1" value="FK  application_id : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="documents">
+          <mxGeometry x="0" y="57" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="documents2" value="document_type : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="documents">
+          <mxGeometry x="0" y="80" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="documents3" value="file_name : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="documents">
+          <mxGeometry x="0" y="103" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="documents4" value="file_path : VARCHAR [NULL]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="documents">
+          <mxGeometry x="0" y="126" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="documents5" value="created_at : TIMESTAMP" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="documents">
+          <mxGeometry x="0" y="149" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="documents6" value="updated_at : TIMESTAMP" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="documents">
+          <mxGeometry x="0" y="172" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="assessments" value="assessments" style="swimlane;html=1;startSize=34;horizontal=1;rounded=1;arcSize=8;fillColor=#68539A;swimlaneFillColor=#FFFFFF;strokeColor=#68539A;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="950" y="445" width="340" height="333" as="geometry" />
+        </mxCell>
+        <mxCell id="assessments0" value="PK  id : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="assessments">
+          <mxGeometry x="0" y="34" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="assessments1" value="FK  application_id : INTEGER [UQ]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="assessments">
+          <mxGeometry x="0" y="57" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="assessments2" value="income_score : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="assessments">
+          <mxGeometry x="0" y="80" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="assessments3" value="dependent_score : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="assessments">
+          <mxGeometry x="0" y="103" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="assessments4" value="employment_score : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="assessments">
+          <mxGeometry x="0" y="126" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="assessments5" value="housing_score : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="assessments">
+          <mxGeometry x="0" y="149" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="assessments6" value="total_score : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="assessments">
+          <mxGeometry x="0" y="172" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="assessments7" value="scoring_version : VARCHAR" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="assessments">
+          <mxGeometry x="0" y="195" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="assessments8" value="FK  reviewed_by : INTEGER [NULL]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="assessments">
+          <mxGeometry x="0" y="218" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="assessments9" value="review_notes : TEXT [NULL]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="assessments">
+          <mxGeometry x="0" y="241" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="assessments10" value="reviewed_at : TIMESTAMP [NULL]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="assessments">
+          <mxGeometry x="0" y="264" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="assessments11" value="created_at : TIMESTAMP" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="assessments">
+          <mxGeometry x="0" y="287" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="assessments12" value="updated_at : TIMESTAMP" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="assessments">
+          <mxGeometry x="0" y="310" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="surveys" value="surveys" style="swimlane;html=1;startSize=34;horizontal=1;rounded=1;arcSize=8;fillColor=#68539A;swimlaneFillColor=#FFFFFF;strokeColor=#68539A;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=left;spacingLeft=12;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="490" y="650" width="340" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="surveys0" value="PK  id : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="surveys">
+          <mxGeometry x="0" y="34" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="surveys1" value="FK  application_id : INTEGER [UQ]" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="surveys">
+          <mxGeometry x="0" y="57" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="surveys2" value="FK  surveyed_by : INTEGER" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="surveys">
+          <mxGeometry x="0" y="80" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="surveys3" value="survey_date : DATE" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="surveys">
+          <mxGeometry x="0" y="103" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="surveys4" value="findings : TEXT" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="surveys">
+          <mxGeometry x="0" y="126" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="surveys5" value="recommendation : ENUM" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="surveys">
+          <mxGeometry x="0" y="149" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="surveys6" value="created_at : TIMESTAMP" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#F0F5FA;strokeColor=none;" vertex="1" parent="surveys">
+          <mxGeometry x="0" y="172" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="surveys7" value="updated_at : TIMESTAMP" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=12;fontSize=12;fontColor=#172B42;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="surveys">
+          <mxGeometry x="0" y="195" width="340" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="owns" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.6;strokeColor=#52677B;fontSize=11;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;endArrow=ERzeroToOne;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="users" target="students">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="submits" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.6;strokeColor=#52677B;fontSize=11;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=1;exitY=0.3;entryX=0;entryY=0.65;" edge="1" parent="1" source="students" target="applications">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="contains" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.6;strokeColor=#52677B;fontSize=11;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=1;exitY=0.17;entryX=0;entryY=0.4;" edge="1" parent="1" source="applications" target="documents">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="receives" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.6;strokeColor=#52677B;fontSize=11;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;endArrow=ERzeroToOne;exitX=1;exitY=0.8;entryX=0;entryY=0.25;" edge="1" parent="1" source="applications" target="assessments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="requires" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.6;strokeColor=#52677B;fontSize=11;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;endArrow=ERzeroToOne;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="applications" target="surveys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;Staff references&lt;/b&gt;&lt;br&gt;applications.verified_by → users.id (optional)&lt;br&gt;applications.decided_by → users.id (optional)&lt;br&gt;assessments.reviewed_by → users.id (optional)&lt;br&gt;surveys.surveyed_by → users.id (required)" style="text;html=1;align=left;verticalAlign=top;spacing=12;whiteSpace=wrap;rounded=1;fillColor=#F0F5FA;strokeColor=#B5C7D9;fontColor=#172B42;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="65" y="710" width="340" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Legend &amp;amp; constraints&lt;/b&gt;&lt;br&gt;PK = primary key · FK = foreign key&lt;br&gt;UQ = unique · NULL = optional&lt;br&gt;All other fields required; timestamps managed by ORM.&lt;br&gt;Ranking is calculated, not persisted." style="text;html=1;align=left;verticalAlign=top;spacing=12;whiteSpace=wrap;rounded=1;fillColor=#F0F5FA;strokeColor=#B5C7D9;fontColor=#172B42;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="950" y="825" width="340" height="125" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

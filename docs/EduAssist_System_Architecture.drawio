@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="System Architecture" id="architecture">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="850">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;EduAssist | System Architecture&lt;/b&gt;&lt;br&gt;Layered monolith · JavaScript · REST API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FFFFFF;fontColor=#172B4D;fontSize=14;fontSize=23;" vertex="1" parent="1">
+          <mxGeometry x="40" y="15" width="1000" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="u0" value="Student" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#172B4D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="100" y="100" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" value="Operator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#172B4D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="340" y="100" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" value="Assessor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#172B4D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="580" y="100" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="u3" value="Admin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#172B4D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="820" y="100" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="front" value="&lt;b&gt;Presentation layer&lt;/b&gt;&lt;br&gt;React + Vite · Tailwind CSS · Redux Toolkit · Axios" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#172B4D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="180" y="185" width="720" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="back" value="&lt;b&gt;Backend — Node.js + Express.js&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;fontColor=#172B4D;fontSize=14;verticalAlign=top;spacingTop=12;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="160" y="305" width="760" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="routes" value="&lt;b&gt;Routes &amp;amp; Middleware&lt;/b&gt; · JWT, RBAC, Zod validation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#86B89A;fontColor=#172B4D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="210" y="350" width="660" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="controllers" value="&lt;b&gt;Controllers&lt;/b&gt; · HTTP request / response" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#86B89A;fontColor=#172B4D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="210" y="418" width="660" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="services" value="&lt;b&gt;Services&lt;/b&gt; · Applications, scoring, assessments, surveys, decisions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#86B89A;fontColor=#172B4D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="210" y="486" width="660" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="orm" value="&lt;b&gt;Models / Sequelize ORM&lt;/b&gt; · Associations, queries, transactions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#86B89A;fontColor=#172B4D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="210" y="554" width="660" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;users · students · applications · documents · assessments · surveys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#4F46E5;fontColor=#172B4D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="180" y="700" width="720" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="eu0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="u0" target="front">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eu1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="u1" target="front">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eu2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="u2" target="front">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eu3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="u3" target="front">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ef" value="REST API / JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="1" source="front" target="routes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="1" source="routes" target="controllers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="1" source="controllers" target="services">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="1" source="services" target="orm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="1" source="orm" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
