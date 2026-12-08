@@ -8,6 +8,12 @@ import HomePage from '@/pages/HomePage'
 import PlaceholderPage from '@/pages/PlaceholderPage'
 import AccessPage from '@/pages/AccessPage'
 import ProtectedRoute from '@/routes/ProtectedRoute'
+import RoleDashboard from '@/pages/RoleDashboard'
+import ProfilePage from '@/pages/ProfilePage'
+import ApplicationsPage from '@/pages/ApplicationsPage'
+import ApplicationFormPage from '@/pages/ApplicationFormPage'
+import ApplicationDetailPage from '@/pages/ApplicationDetailPage'
+import StudentsPage from '@/pages/StudentsPage'
 import { navigation, rolePaths } from '@/routes/navigation'
 import { logout, restoreSession } from '@/store/authSlice'
 import { getToken, TOKEN_KEY } from '@/utils/session'
@@ -41,8 +47,20 @@ export default function App() {
     {Object.entries(navigation).map(([role, items]) => (
       <Route key={role} element={<ProtectedRoute role={role} />}>
         <Route element={<DashboardLayout />}>
-          <Route path={items[0].path} element={<HomePage />} />
-          {items.slice(1).map((item) => <Route key={item.path} path={item.path} element={<PlaceholderPage title={item.label} />} />)}
+          <Route path={items[0].path} element={['STUDENT', 'OPERATOR'].includes(role) ? <RoleDashboard role={role} /> : <HomePage />} />
+          {role === 'STUDENT' && <>
+            <Route path="/siswa/profil" element={<ProfilePage />} />
+            <Route path="/siswa/pengajuan" element={<ApplicationsPage role={role} />} />
+            <Route path="/siswa/pengajuan/baru" element={<ApplicationFormPage />} />
+            <Route path="/siswa/pengajuan/:id" element={<ApplicationDetailPage role={role} />} />
+            <Route path="/siswa/pengajuan/:id/perbaiki" element={<ApplicationFormPage />} />
+          </>}
+          {role === 'OPERATOR' && <>
+            <Route path="/operator/siswa" element={<StudentsPage />} />
+            <Route path="/operator/pengajuan" element={<ApplicationsPage role={role} />} />
+            <Route path="/operator/pengajuan/:id" element={<ApplicationDetailPage role={role} />} />
+          </>}
+          {['ASSESSOR', 'ADMIN'].includes(role) && items.slice(1).map((item) => <Route key={item.path} path={item.path} element={<PlaceholderPage title={item.label} />} />)}
         </Route>
       </Route>
     ))}

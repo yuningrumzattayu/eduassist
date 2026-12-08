@@ -43,7 +43,7 @@ test('layout mobile membuka dan menutup navigasi', async ({ page }) => {
   await page.getByRole('button', { name: 'Buka menu navigasi' }).click()
   await expect(page.getByRole('navigation', { name: 'Navigasi utama' })).toBeVisible()
   await page.getByRole('navigation', { name: 'Navigasi utama' }).getByRole('link', { name: 'Pengajuan Bantuan', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Halaman dalam persiapan' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Pengajuan Saya' })).toBeVisible()
 })
 
 test('token invalid mengarahkan kembali ke login', async ({ page }) => {

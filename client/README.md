@@ -1,6 +1,6 @@
 # EduAssist frontend
 
-Frontend Phase 08A mencakup login, validasi sesi, navigasi berdasarkan role, dan layout responsif. Halaman pengajuan, verifikasi, ranking, survei, profil, dan keputusan masih berupa placeholder untuk tahap berikutnya.
+Frontend Phase 08B mencakup login, dashboard dan profil siswa, pengajuan serta perbaikan, dashboard operator, daftar siswa, dan verifikasi. Halaman assessor dan admin masih berupa placeholder.
 
 ## Menjalankan lokal
 
@@ -38,6 +38,8 @@ npm run build
 npm run test:browser
 ```
 
-Test browser menggunakan Chrome lokal dan akun demo yang disebutkan di atas. Jalankan backend pada port 3000 dan Vite pada port 5173 terlebih dahulu. Test tidak mengubah data bisnis.
+Test browser menggunakan Chrome lokal dan akun demo yang disebutkan di atas. Jalankan backend pada port 3000 dan Vite pada port 5173 terlebih dahulu. Test `student-operator.spec.js` membuat pengajuan sintetis dan assessment di database development setiap kali dijalankan. Test memilih tahun ajaran acak dan memeriksa bahwa tahun tersebut belum digunakan oleh siswa demo sebelum membuat pengajuan.
+
+Pada validasi Phase 08B tanggal 8 Desember 2026, dua pengajuan sintetis dibuat untuk siswa `0260000001`: ID 16 tahun `2098/2099` dan ID 17 tahun `8629/8630`. Keduanya diminta revisi, diperbaiki, dikirim ulang, dan diverifikasi oleh operator demo. Status akhirnya `ASSESSED`, masing-masing dengan assessment skor 85 dan metadata SKTM `sktm-uji-08b-perbaikan.pdf`. Percobaan pertama selesai pada backend tetapi test berhenti karena selector status cocok dengan dua elemen. Data tersebut tetap tersimpan untuk review.
 
 Dependensi UI dikonfigurasi melalui `components.json` dengan `tsx: false`. Alias `@` menunjuk ke `src`. Komponen UI menggunakan JavaScript/JSX.
