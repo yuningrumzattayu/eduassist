@@ -10,6 +10,8 @@ import { ErrorState, LoadingState } from '@/components/States'
 import useResource from '@/hooks/useResource'
 import { getApplication, resubmitApplication, reviseApplication, verifyApplication } from '@/services/applications'
 import { employmentLabels, housingLabels, formatDate, formatRupiah } from '@/utils/format'
+import { rolePaths } from '@/routes/navigation'
+import AssessmentWorkflow from '@/components/AssessmentWorkflow'
 
 export default function ApplicationDetailPage({ role }) {
   const { id } = useParams()
@@ -21,7 +23,7 @@ export default function ApplicationDetailPage({ role }) {
   const [busy, setBusy] = useState(false)
   const busyRef = useRef(false)
   const student = role === 'STUDENT'
-  const base = student ? '/siswa/pengajuan' : '/operator/pengajuan'
+  const base = rolePaths[role] + '/pengajuan'
 
   async function run(action) {
     if (busyRef.current) return
@@ -54,8 +56,9 @@ export default function ApplicationDetailPage({ role }) {
       </dl></section>
       <section className="panel"><div className="panel-heading"><div><h2>Dokumen pendukung</h2><p>Metadata dokumen yang dilampirkan siswa.</p></div></div>{application.documents.length ? <div className="document-list">{application.documents.map(document => <div className="document-item" key={document.id}><span><FileText size={20} /></span><div><strong>{document.documentType}</strong><p>{document.fileName}</p></div><small>Simulasi</small></div>)}</div> : <p className="muted-text">Belum ada dokumen pendukung.</p>}</section>
       <section className="panel"><div className="panel-heading"><div><h2>Informasi pengajuan</h2></div></div><dl className="details-grid"><div><dt>Tanggal diajukan</dt><dd>{formatDate(application.createdAt)}</dd></div><div><dt>Terakhir diperbarui</dt><dd>{formatDate(application.updatedAt)}</dd></div>{application.decidedAt && <><div><dt>Tanggal keputusan</dt><dd>{formatDate(application.decidedAt)}</dd></div><div><dt>Catatan keputusan</dt><dd>{application.decisionNotes || '—'}</dd></div></>}</dl></section>
+      {['ASSESSOR', 'ADMIN'].includes(role) && <AssessmentWorkflow key={application.id} application={application} role={role} onChanged={(message, failure) => { setSuccess(message || ''); setActionError(failure || ''); reload() }} />}
       {student && application.status === 'NEEDS_REVISION' && <section className="panel"><div className="panel-heading"><div><h2>Perbaiki pengajuan</h2><p>Simpan perbaikan sebelum mengirim ulang untuk diperiksa operator.</p></div></div><div className="action-row"><Button variant="outline" asChild><Link to={base + '/' + id + '/perbaiki'}><PencilLine size={16} /> Perbaiki data</Link></Button><ConfirmDialog title="Kirim ulang pengajuan?" description="Pastikan perbaikan telah disimpan sebelum pengajuan dikirim kembali." confirmLabel="Ya, kirim ulang" onConfirm={() => run('resubmit')} trigger={<Button disabled={busy}><Send size={16} /> {busy ? 'Memproses...' : 'Kirim ulang'}</Button>} /></div></section>}
-      {!student && application.status === 'SUBMITTED' && <section className="panel"><div className="panel-heading"><div><h2>Tindakan verifikasi</h2><p>Periksa data ekonomi dan metadata SKTM sebelum melanjutkan.</p></div></div><div className="form-field"><label htmlFor="verificationNotes">Catatan permintaan perbaikan</label><textarea id="verificationNotes" value={notes} onChange={event => setNotes(event.target.value)} placeholder="Tulis perbaikan yang perlu dilakukan siswa" rows={3} disabled={busy} /><small className="field-hint">Catatan wajib diisi saat meminta perbaikan.</small></div><div className="action-row action-space">
+      {role === 'OPERATOR' && application.status === 'SUBMITTED' && <section className="panel"><div className="panel-heading"><div><h2>Tindakan verifikasi</h2><p>Periksa data ekonomi dan metadata SKTM sebelum melanjutkan.</p></div></div><div className="form-field"><label htmlFor="verificationNotes">Catatan permintaan perbaikan</label><textarea id="verificationNotes" value={notes} onChange={event => setNotes(event.target.value)} placeholder="Tulis perbaikan yang perlu dilakukan siswa" rows={3} disabled={busy} /><small className="field-hint">Catatan wajib diisi saat meminta perbaikan.</small></div><div className="action-row action-space">
         <ConfirmDialog title="Minta perbaikan pengajuan?" description="Catatan akan dikirim kepada siswa untuk memperbaiki data pengajuan." confirmLabel="Ya, minta perbaikan" onConfirm={() => run('revise')} trigger={<Button variant="outline" disabled={busy || !notes.trim()}><PencilLine size={16} /> Minta perbaikan</Button>} />
         <ConfirmDialog title="Verifikasi pengajuan?" description="Pengajuan akan diverifikasi dan penilaian awal akan dihitung secara otomatis." confirmLabel="Ya, verifikasi" onConfirm={() => run('verify')} trigger={<Button disabled={busy}><CheckCircle2 size={16} /> {busy ? 'Memproses...' : 'Verifikasi pengajuan'}</Button>} />
       </div></section>}

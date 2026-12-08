@@ -4,8 +4,6 @@ import { useEffect } from 'react'
 import { ErrorState, LoadingState } from '@/components/States'
 import DashboardLayout from '@/layouts/DashboardLayout'
 import LoginPage from '@/pages/LoginPage'
-import HomePage from '@/pages/HomePage'
-import PlaceholderPage from '@/pages/PlaceholderPage'
 import AccessPage from '@/pages/AccessPage'
 import ProtectedRoute from '@/routes/ProtectedRoute'
 import RoleDashboard from '@/pages/RoleDashboard'
@@ -14,6 +12,7 @@ import ApplicationsPage from '@/pages/ApplicationsPage'
 import ApplicationFormPage from '@/pages/ApplicationFormPage'
 import ApplicationDetailPage from '@/pages/ApplicationDetailPage'
 import StudentsPage from '@/pages/StudentsPage'
+import RankingsPage from '@/pages/RankingsPage'
 import { navigation, rolePaths } from '@/routes/navigation'
 import { logout, restoreSession } from '@/store/authSlice'
 import { getToken, TOKEN_KEY } from '@/utils/session'
@@ -47,7 +46,7 @@ export default function App() {
     {Object.entries(navigation).map(([role, items]) => (
       <Route key={role} element={<ProtectedRoute role={role} />}>
         <Route element={<DashboardLayout />}>
-          <Route path={items[0].path} element={['STUDENT', 'OPERATOR'].includes(role) ? <RoleDashboard role={role} /> : <HomePage />} />
+          <Route path={items[0].path} element={<RoleDashboard role={role} />} />
           {role === 'STUDENT' && <>
             <Route path="/siswa/profil" element={<ProfilePage />} />
             <Route path="/siswa/pengajuan" element={<ApplicationsPage role={role} />} />
@@ -60,7 +59,13 @@ export default function App() {
             <Route path="/operator/pengajuan" element={<ApplicationsPage role={role} />} />
             <Route path="/operator/pengajuan/:id" element={<ApplicationDetailPage role={role} />} />
           </>}
-          {['ASSESSOR', 'ADMIN'].includes(role) && items.slice(1).map((item) => <Route key={item.path} path={item.path} element={<PlaceholderPage title={item.label} />} />)}
+          {['ASSESSOR', 'ADMIN'].includes(role) && <>
+            <Route path={rolePaths[role] + '/pengajuan'} element={<ApplicationsPage key={role + '-applications'} role={role} />} />
+            <Route path={rolePaths[role] + '/pengajuan/:id'} element={<ApplicationDetailPage role={role} />} />
+            <Route path={rolePaths[role] + '/ranking'} element={<RankingsPage role={role} />} />
+          </>}
+          {role === 'ASSESSOR' && <Route path="/asesor/survei" element={<ApplicationsPage key="survey-list" role={role} initialStatus="RECOMMENDED" title="Survei Rumah" />} />}
+          {role === 'ADMIN' && <Route path="/admin/keputusan" element={<ApplicationsPage key="decision-list" role={role} initialStatus="SURVEY_COMPLETED" title="Keputusan Akhir" />} />}
         </Route>
       </Route>
     ))}

@@ -1,6 +1,6 @@
 # EduAssist frontend
 
-Frontend Phase 08B mencakup login, dashboard dan profil siswa, pengajuan serta perbaikan, dashboard operator, daftar siswa, dan verifikasi. Halaman assessor dan admin masih berupa placeholder.
+Frontend mencakup login, dashboard dan profil siswa, pengajuan serta perbaikan, dashboard operator, verifikasi, ranking dan rekomendasi assessor, survei, serta keputusan admin.
 
 ## Menjalankan lokal
 
@@ -40,6 +40,10 @@ npm run test:browser
 
 Test browser menggunakan Chrome lokal dan akun demo yang disebutkan di atas. Jalankan backend pada port 3000 dan Vite pada port 5173 terlebih dahulu. Test `student-operator.spec.js` membuat pengajuan sintetis dan assessment di database development setiap kali dijalankan. Test memilih tahun ajaran acak dan memeriksa bahwa tahun tersebut belum digunakan oleh siswa demo sebelum membuat pengajuan.
 
+Test `assessor-admin.spec.js` melakukan perubahan status dan memerlukan opt-in `RUN_PHASE08C_MUTATION=1` serta pengajuan sintetis ID 16 bertahun ajaran `2098/2099` dalam status `ASSESSED`. Pengajuan tersebut telah diproses pada validasi ini, sehingga prasyarat tersebut tidak lagi terpenuhi. Test membaca halaman assessment dan dashboard tanpa perubahan tersedia dalam `assessment-pages.spec.js`.
+
 Pada validasi Phase 08B tanggal 8 Desember 2026, dua pengajuan sintetis dibuat untuk siswa `0260000001`: ID 16 tahun `2098/2099` dan ID 17 tahun `8629/8630`. Keduanya diminta revisi, diperbaiki, dikirim ulang, dan diverifikasi oleh operator demo. Status akhirnya `ASSESSED`, masing-masing dengan assessment skor 85 dan metadata SKTM `sktm-uji-08b-perbaikan.pdf`. Percobaan pertama selesai pada backend tetapi test berhenti karena selector status cocok dengan dua elemen. Data tersebut tetap tersimpan untuk review.
+
+Pada validasi Phase 08C, pengajuan sintetis ID 16 diteruskan dari `ASSESSED` menjadi `RECOMMENDED`, `SURVEY_COMPLETED`, dan `APPROVED`. Assessor demo mencatat rekomendasi dan survei ID 1 bertanggal 8 Desember 2026 dengan rekomendasi `RECOMMENDED` dan temuan sintetis. Admin demo menyetujui pengajuan dengan catatan uji. Pengajuan ID 17 tetap `ASSESSED`.
 
 Dependensi UI dikonfigurasi melalui `components.json` dengan `tsx: false`. Alias `@` menunjuk ke `src`. Komponen UI menggunakan JavaScript/JSX.
