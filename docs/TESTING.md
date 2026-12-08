@@ -1,5 +1,17 @@
 # Hasil final integration testing
 
+## Investigasi kegagalan test backend
+
+Test `pengajuan, daftar, revisi, perbaikan, resubmit, dan verifikasi` sebelumnya mengharapkan total satu hasil pencarian `Phase Four` pada tahun `2090/2091`, tetapi menerima dua. Pemeriksaan read-only pada database test menemukan satu pengajuan fixture lama yang masih berstatus `SUBMITTED` dan cocok dengan filter tersebut. Pengajuan baru test menjadi hasil kedua. Query dan business logic mengembalikan keduanya dengan benar; penyebabnya adalah isolasi test yang memakai nama pencarian bersama meskipun email fixture sudah unik. Asal fixture lama tidak dipastikan.
+
+Nama dan pencarian fixture sekarang menyertakan UUID run, dan test juga memastikan ID hasil adalah pengajuan yang dibuatnya. Assertion total tetap satu. Fixture lama tidak dihapus. Koneksi aktif diperiksa menggunakan `current_database()` dan cocok dengan konfigurasi test serta berbeda dari development; test fixture tetap dibersihkan oleh suite masing-masing.
+
+Hasil setelah perbaikan: test yang semula gagal **1 lulus**; dua run berurutan `npm test` masing-masing **7 suite dan 103 test lulus, 0 gagal**. Tidak ada reset database atau perubahan data development yang dilakukan.
+
+## Validasi ulang dokumentasi
+
+Pada Phase 10, `npm test` di backend menghasilkan **102 lulus, 1 gagal dari 103 test** (6 suite lulus, 1 gagal); investigasi dan hasil setelah perbaikan dicatat di atas. `npm run lint` dan `npm run build` frontend lulus. Browser test tidak dijalankan ulang pada Phase 10; hasil browser berikut adalah evidence Phase 09 dan sebelumnya.
+
 Pemeriksaan Phase 09 dilakukan pada 8 Desember 2026 di Windows dengan PostgreSQL lokal, Node 24, Chrome headless, backend `localhost:3000` dan frontend `localhost:5173`. Test backend menggunakan database test terpisah.
 
 | Skenario | Expected result | Actual result dan evidence | Status |

@@ -1,153 +1,165 @@
 # EduAssist
 
-EduAssist adalah aplikasi manajemen pengajuan bantuan pendidikan untuk sekolah dengan lebih dari 1.000 siswa. Aplikasi ini dirancang untuk mendigitalisasi administrasi, verifikasi dokumen, dan penilaian awal sebelum survei rumah.
+EduAssist adalah MVP pengelolaan bantuan pendidikan bagi sekolah dengan lebih dari 1.000 siswa. Aplikasi mendigitalisasi pengajuan, pemeriksaan dokumen, penilaian awal, survei rumah, hingga keputusan sekolah.
 
-Phase 02 menyediakan enam tabel PostgreSQL, model Sequelize, dan data demo untuk meninjau pengajuan sebelum verifikasi. Schema, kredensial demo, dan panduan DBeaver tersedia di [dokumentasi database](docs/DATABASE.md).
+## Permasalahan dan pendekatan
 
-Phase 04 menambahkan pengelolaan pengajuan dan profil siswa. Kontrak request dan daftar endpoint tersedia di [panduan API pengajuan](docs/APPLICATIONS_API.md).
+Proses manual dengan dokumen dan spreadsheet membutuhkan waktu, rentan salah input, dan dapat menghasilkan penilaian yang tidak konsisten. EduAssist menyatukan data dan menerapkan penilaian awal berbasis aturan yang transparan sebelum survei rumah. Hasilnya membantu peninjauan, sementara rekomendasi dan keputusan akhir tetap dibuat oleh manusia.
 
-Phase 05 menambahkan scoring, ranking, dan rekomendasi. Aturan demonstrasi serta petunjuk backfill pengajuan lama tersedia di [SCORING.md](docs/SCORING.md).
+| Role | Tanggung jawab |
+| --- | --- |
+| STUDENT | Melihat profil, membuat dan melacak pengajuan, memperbaiki dan mengirim ulang jika diminta. |
+| OPERATOR | Memeriksa siswa, data ekonomi dan metadata SKTM; memverifikasi atau meminta revisi. |
+| ASSESSOR | Meninjau skor dan ranking, memberi rekomendasi, serta mencatat survei rumah. |
+| ADMIN | Melihat ringkasan dan hasil penilaian/survei, lalu menetapkan keputusan akhir. |
 
-Phase 06 menambahkan pencatatan survei, keputusan akhir, dan ringkasan dashboard. Lihat [kontrak API survei dan dashboard](docs/SURVEY_DASHBOARD_API.md).
+Alur utama: `SUBMITTED` → verifikasi operator dan scoring → `ASSESSED` → rekomendasi asesor. Rekomendasi `RECOMMENDED` dapat dilanjutkan ke survei → `SURVEY_COMPLETED` → keputusan admin `APPROVED` atau `REJECTED`. Rekomendasi `NOT_RECOMMENDED` tidak otomatis melewati survei. Operator juga dapat meminta revisi (`NEEDS_REVISION`), kemudian siswa memperbaiki dan mengirim ulang.
 
-Referensi seluruh endpoint backend untuk integrasi frontend tersedia di [API.md](docs/API.md).
+## Fitur
 
-Fondasi frontend dan petunjuk menjalankannya tersedia di [client/README.md](client/README.md).
+- Login JWT, pembatasan akses berdasarkan role, dan pembatasan kepemilikan pengajuan siswa.
+- Profil siswa, pengajuan per tahun ajaran, riwayat, detail, revisi, dan metadata SKTM simulasi.
+- Daftar dengan pagination, pencarian dan filter yang didukung API; verifikasi oleh operator.
+- Weighted rule-based scoring, breakdown dan ranking; rekomendasi asesor yang dicatat secara terpisah.
+- Survei rumah, keputusan akhir, dan dashboard ringkasan untuk staf.
+- Validasi input, status proses, serta tampilan loading, empty, error, dan responsif.
 
-## Pendekatan
+## Teknologi dan arsitektur
 
-- Backend berbentuk layered monolith dengan REST API di bawah `/api/v1`.
-- Express application dipisahkan dari HTTP listener agar dapat diuji langsung dengan Supertest.
-- PostgreSQL dikonfigurasi melalui Sequelize CLI dan environment variables.
-- Database development dan test menggunakan nama berbeda untuk mencegah test otomatis menyentuh data development.
-- Health check tidak bergantung pada koneksi database.
-- Penilaian menggunakan weighted rule-based scoring versi 1.0 dengan bobot demonstrasi yang dijelaskan di `docs/SCORING.md`.
+Frontend menggunakan React, Vite, Tailwind CSS, Redux Toolkit, React Router, dan Axios. Backend menggunakan Node.js, Express, Zod, bcryptjs, dan jsonwebtoken. PostgreSQL digunakan sebagai database dengan Sequelize ORM dan Sequelize CLI untuk migration/seeder. Pengujian menggunakan Jest, Supertest, Playwright, dan ESLint.
 
-Ringkasan requirement dan keputusan yang masih terbuka tersedia di [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md).
+Aplikasi memakai **layered monolithic architecture**: frontend mengakses satu REST API; router dan middleware menangani HTTP, autentikasi dan otorisasi; controller meneruskan pekerjaan ke service; model Sequelize mengakses PostgreSQL. Pemisahan ini menjaga aturan bisnis dan akses data dapat diuji, sementara satu backend tetap sederhana untuk MVP. PostgreSQL menyediakan constraint dan transaksi; React mendukung antarmuka berbasis komponen; Express dan Sequelize mendukung API JavaScript dan pengelolaan skema terstruktur.
 
-## Prasyarat
+Diagram: [ERD](docs/EduAssist_ERD.drawio), [system architecture](docs/EduAssist_System_Architecture.drawio), dan [API flow](docs/EduAssist_API_Flow.drawio). Diagram merupakan desain pendukung; kontrak aktual dijelaskan di [API.md](docs/API.md).
 
-- Node.js 24
-- npm 11
-- PostgreSQL 18 yang berjalan secara lokal
+## Mekanisme scoring
 
-Versi yang digunakan saat inisialisasi: Node.js 24.15.0, npm 11.12.1, dan PostgreSQL client/server 18.4.
+Scoring versi 1.0 menjumlahkan poin empat kriteria berikut. Bobot dan ambang ini **asumsi demonstrasi, bukan kebijakan resmi sekolah**; kategori prioritas bukan keputusan penerima bantuan.
 
-## Setup backend
+| Kriteria | Poin |
+| --- | --- |
+| Pendapatan per kapita per bulan | ≤ Rp500.000: 40; ≤ Rp1.000.000: 30; ≤ Rp1.500.000: 20; lebih tinggi: 10 |
+| Jumlah tanggungan | ≥ 4: 25; 3: 20; 2: 15; 0–1: 5 |
+| Pekerjaan orang tua | Tidak bekerja: 20; informal: 15; tetap: 5 |
+| Tempat tinggal | Sementara: 15; sewa: 10; milik sendiri: 5 |
 
-1. Masuk ke folder backend dan instal dependency:
+Contoh: pendapatan Rp1.500.000 dengan 5 anggota keluarga berarti Rp300.000 per kapita. Dengan 3 tanggungan, pekerjaan informal, dan rumah sewa, skor = 40 + 20 + 15 + 10 = **85** (HIGH). Kategori HIGH ≥ 75, MEDIUM 50–74, LOW < 50. Rule-based dipilih agar asumsi mudah ditelusuri dan dijelaskan; machine learning tidak diperlukan untuk aturan demonstrasi ini. Detail dan keterbatasan ada di [SCORING.md](docs/SCORING.md).
 
-   ```bash
-   cd server
-   npm ci
-   ```
+## Instalasi dan menjalankan aplikasi
 
-2. Jika `server/.env` belum ada, salin template environment:
+Prasyarat: Node.js 24, npm 11, dan PostgreSQL 18 lokal yang berjalan. Jalankan perintah dari root repository; di PowerShell gunakan `npm.cmd` jika eksekusi `npm` dibatasi.
 
-   Git Bash/macOS/Linux:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-   PowerShell:
+1. Instal dependency dan buat konfigurasi lokal dari template. Contoh PowerShell berikut hanya menyalin template jika file belum ada:
 
    ```powershell
-   Copy-Item .env.example .env
+   cd server
+   npm ci
+   if (-not (Test-Path .env)) { Copy-Item .env.example .env }
    ```
 
-3. Isi `DB_PASSWORD` dan `JWT_SECRET` pada `.env` secara manual. Sesuaikan host, port, username, serta nama database bila konfigurasi lokal berbeda.
+2. Isi `DB_PASSWORD` dan `JWT_SECRET` sendiri di `server/.env`; sesuaikan `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_NAME`, dan `DB_TEST_NAME` dengan PostgreSQL lokal. Gunakan dua database yang berbeda. `PORT`, `NODE_ENV`, dan `CLIENT_URL` juga dapat disesuaikan. Jangan membagikan `.env`.
 
-4. Jalankan backend dalam development mode:
+3. Pada instalasi baru, buat database development dan test, terapkan migration, dan isi data demo development:
 
    ```bash
+   npm run db:create -- --env development
+   npm run db:create -- --env test
+   npm run db:migrate -- --env development
+   npm run db:migrate -- --env test
+   npm run db:seed -- --env development
+   ```
+
+   Akun PostgreSQL harus memiliki izin yang diperlukan. Jangan membuat ulang atau menghapus database yang sudah berisi data; sesuaikan langkah dengan kondisi lokal.
+
+4. Dari `server`, jalankan `npm run dev` atau `npm start`. API default: `http://localhost:3000/api/v1`. Health check `GET http://localhost:3000/api/v1/health` mengembalikan `{"success":true,"message":"EduAssist API is running"}`; health check tidak memeriksa koneksi database.
+
+5. Di terminal lain, instal dan jalankan frontend:
+
+   ```powershell
+   cd client
+   npm ci
+   if (-not (Test-Path .env)) { Copy-Item .env.example .env }
    npm run dev
    ```
 
-   Server menggunakan `http://localhost:3000` secara default.
+   Buka `http://localhost:5173`. `client/.env.example` menyediakan `VITE_API_BASE_URL` dengan default `http://localhost:3000/api/v1`. Samakan `CLIENT_URL` backend jika origin frontend diubah.
 
-5. Periksa health endpoint:
+## Akun demo dan alur demonstrasi
 
-   ```bash
-   curl http://localhost:3000/api/v1/health
-   ```
+Seeder development membuat akun sintetis berikut; semuanya memakai password **`KelasDemo2026!`**.
 
-   Respons yang diharapkan:
+| Role | Email |
+| --- | --- |
+| STUDENT | `0260000016@demo.eduassist.test` |
+| OPERATOR | `operator@demo.eduassist.test` |
+| ASSESSOR | `assessor@demo.eduassist.test` |
+| ADMIN | `admin@demo.eduassist.test` |
 
-   ```json
-   {
-     "success": true,
-     "message": "EduAssist API is running"
-   }
-   ```
+Pada instalasi baru, siswa `0260000016` belum memiliki pengajuan. Seeder juga membuat 15 pengajuan `SUBMITTED` untuk siswa lain pada tahun ajaran `2026/2027`. Data yang telah digunakan pada instalasi sebelumnya dapat berbeda; satu siswa hanya boleh mengajukan sekali per tahun ajaran.
 
-Health endpoint tetap berjalan meskipun database bisnis belum dibuat.
+1. Login sebagai siswa dan buat pengajuan untuk `2026/2027`, isi data ekonomi dan nama file SKTM simulasi, lalu logout.
+2. Login sebagai operator, temukan pengajuan tersebut dan verifikasi. Sistem menghitung skor dan mengubah status menjadi `ASSESSED`; operator juga dapat meminta revisi jika diperlukan.
+3. Login sebagai asesor, buka ranking dan detail assessment, lalu berikan rekomendasi `RECOMMENDED` beserta catatan. Catat survei rumah dan rekomendasi survei.
+4. Login sebagai admin, buka detail pengajuan berstatus `SURVEY_COMPLETED`, lalu tetapkan `APPROVED` atau `REJECTED` beserta catatan.
+
+Setiap langkah mengubah data pada database yang dikonfigurasi. Gunakan data sintetis dan tahun ajaran yang belum digunakan siswa jika mengulang demo.
 
 ## Testing
 
-Jalankan automated test:
+Setelah migration database test, jalankan:
 
 ```bash
 cd server
 npm test
 ```
 
-Jalankan migration pada database test sebelum `npm test`. Jest menggunakan `DB_TEST_NAME`. Test model menggunakan transaksi yang di-rollback, sedangkan test integrasi membersihkan fixture yang dibuat setelah suite selesai. Test health check dapat dijalankan tersendiri dengan `npm test -- health.test.js`.
-
-## Database scripts
-
-Dari folder `server`, periksa pengaturan PostgreSQL lokal di `.env`. Gunakan nama yang berbeda untuk `DB_NAME` dan `DB_TEST_NAME`. Pada instalasi baru, buat masing-masing database yang belum tersedia.
+Di terminal lain, dari `client`:
 
 ```bash
-npm run db:create -- --env development
-npm run db:create -- --env test
+npm run lint
+npm run build
 ```
 
-Terapkan migration, isi data demo di development, lalu jalankan test.
+Browser test membutuhkan Chrome lokal serta backend dan frontend yang berjalan. Untuk memilih suite read-only:
 
 ```bash
-npm run db:migrate -- --env development
-npm run db:seed -- --env development
-npm run db:migrate -- --env test
-npm test
+npx playwright test tests/auth.spec.js tests/pages.spec.js tests/assessment-pages.spec.js tests/integration-readonly.spec.js
 ```
 
-CLI mencatat migration dan seeder yang berhasil. Pada workspace ini kedua database sudah dimigrasikan dan development sudah berisi data demo. Di PowerShell dengan pembatasan eksekusi skrip, gunakan `npm.cmd` untuk perintah yang sama.
+Jangan menjalankan seluruh `npm run test:browser` pada database development tanpa memahami dampaknya: suite student/operator membuat pengajuan dan assessment; suite assessor/admin memerlukan opt-in dan fixture khusus. Lihat [client/README.md](client/README.md).
 
-Konfigurasi Sequelize berada di `server/config/config.js`:
+Pada validasi Phase 09, 23 browser test Chrome lulus; dua alur mutasi memakai bukti browser sebelumnya. Lint dan build frontend lulus pada Phase 10. Setelah perbaikan isolasi fixture untuk kegagalan yang ditemukan pada Phase 10, dua run backend berurutan masing-masing menghasilkan **103 test lulus, 0 gagal**. Lihat [TESTING.md](docs/TESTING.md) untuk evidence dan batasan.
 
-- environment `development` memakai `DB_NAME` (default `eduassist_db`);
-- environment `test` memakai `DB_TEST_NAME` (default `eduassist_test`).
+## Asumsi dan keputusan teknis
 
-## Struktur utama
+- Empat role dan satu pengajuan per siswa per tahun ajaran merupakan aturan implementasi yang dipilih.
+- SKTM hanya metadata nama dokumen; tidak ada file yang diunggah atau diperiksa terhadap sumber eksternal.
+- Database development dan test terpisah; operasi lintas model yang penting menggunakan transaksi. Password di-hash, sementara JWT menggunakan secret environment dan kedaluwarsa.
+- `client/jsconfig.json` masih memakai `compilerOptions.baseUrl`, yang deprecated pada versi TypeScript terbaru; konfigurasi dibiarkan sebagaimana adanya pada finalisasi ini.
+
+## Keterbatasan dan pengembangan selanjutnya
+
+Ini adalah MVP, **belum production-ready**. Validasi dokumen masih simulasi dan kriteria scoring memerlukan validasi stakeholder sekolah. Belum ada comprehensive security audit, load testing, atau pengujian browser selain Chrome; pengujian alat bantu aksesibilitas juga belum dilakukan. JWT disimpan di `localStorage` dan dapat terpapar apabila terjadi XSS.
+
+Pengembangan berikutnya dapat mencakup konfigurasi kriteria scoring, upload dan verifikasi dokumen nyata, audit trail, optimasi performa, deployment dan CI/CD, serta penguatan keamanan untuk produksi.
+
+## AI-assisted development
+
+Codex digunakan untuk membantu implementasi, debugging, dan pengujian. Technical guidelines take-home test memperbolehkan penggunaan AI; hasil tetap harus dinilai berdasarkan implementasi dan evidence yang tersedia.
+
+## Struktur proyek
 
 ```text
 eduassist/
-├── docs/
-├── server/
-│   ├── bin/
-│   ├── config/
-│   ├── controllers/
-│   ├── data/
-│   ├── helpers/
-│   ├── middlewares/
-│   ├── migrations/
-│   ├── models/
-│   ├── routes/
-│   ├── seeders/
-│   ├── services/
-│   ├── tests/
-│   ├── validators/
-│   └── app.js
+├── client/              # React, komponen, halaman, services, dan browser tests
+├── server/              # Express API, models, migrations, seeders, services, tests
+├── docs/                # Kontrak API, skema, scoring, diagram, dan hasil testing
 ├── AGENTS.md
 └── README.md
 ```
 
-## Keterbatasan Phase 02
+## Dokumentasi
 
-- Seeder menyiapkan metadata SKTM sintetis. Pengajuan demo awal berstatus `SUBMITTED`.
-- Login, authorization, pengajuan, scoring, survei, keputusan akhir, dan ringkasan dashboard tersedia di backend dan frontend. Dokumen masih menggunakan metadata simulasi.
-- Aturan scoring, state machine final, permission matrix, dan kebijakan dokumen masih memerlukan keputusan bisnis.
-- Deployment publik tidak disiapkan karena tidak diwajibkan oleh take-home test.
-
-Keputusan bisnis yang masih terbuka dirangkum di `docs/REQUIREMENTS.md`.
+- [API lengkap](docs/API.md), [API pengajuan](docs/APPLICATIONS_API.md), [API survei dan dashboard](docs/SURVEY_DASHBOARD_API.md)
+- [Database dan seeder](docs/DATABASE.md), [scoring](docs/SCORING.md), [hasil testing](docs/TESTING.md)
+- [Requirement dan asumsi](docs/REQUIREMENTS.md), [panduan frontend dan browser test](client/README.md)

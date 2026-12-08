@@ -21,7 +21,7 @@ beforeAll(async () => {
   expect(database).toBe(config.test.database);
   expect(database).not.toBe(config.development.database);
   for (const [index, role] of ['STUDENT', 'STUDENT', 'OPERATOR', 'ADMIN', 'ASSESSOR'].entries()) {
-    const user = await User.create({ name: 'Phase Four ' + index, email: 'phase4-' + fixtureId + '-' + index + '@integration.test', password: 'TestPass123!', role });
+    const user = await User.create({ name: 'Phase Four ' + fixtureId + ' ' + index, email: 'phase4-' + fixtureId + '-' + index + '@integration.test', password: 'TestPass123!', role });
     users.push(user);
     if (role === 'STUDENT') students.push(await Student.create({ userId: user.id, nisn: String(nisnBase) + index, className: 'X A', address: 'Alamat uji' }));
   }
@@ -56,9 +56,10 @@ test('pengajuan, daftar, revisi, perbaikan, resubmit, dan verifikasi', async () 
   expect((await request(app).patch('/api/v1/applications/' + application.id + '/verify').set(auth(studentToken))).status).toBe(403);
   expect((await request(app).patch('/api/v1/applications/' + application.id + '/revise').set(auth(operatorToken)).send({ verificationNotes: '' })).status).toBe(400);
 
-  const listed = await request(app).get('/api/v1/applications').query({ search: 'Phase Four', status: 'SUBMITTED', academicYear: input.academicYear, limit: 1 }).set(auth(operatorToken));
+  const listed = await request(app).get('/api/v1/applications').query({ search: 'Phase Four ' + fixtureId, status: 'SUBMITTED', academicYear: input.academicYear, limit: 1 }).set(auth(operatorToken));
   expect(listed.status).toBe(200);
   expect(listed.body.data.pagination.total).toBe(1);
+  expect(listed.body.data.applications[0].id).toBe(application.id);
   expect((await request(app).get('/api/v1/applications').set(auth(otherToken))).body.data.pagination.total).toBe(0);
   for (const token of [operatorToken, adminToken, assessorToken]) expect((await request(app).get('/api/v1/applications/' + application.id).set(auth(token))).status).toBe(200);
   expect((await request(app).get('/api/v1/students/me').set(auth(studentToken))).body.data.student.id).toBe(students[0].id);
