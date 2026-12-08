@@ -37,6 +37,9 @@ Do not invent business rules, scoring weights, thresholds, status transitions, o
 - Use `camelCase` for JavaScript variables/functions, `snake_case` for PostgreSQL tables/columns, and `kebab-case` for endpoint paths.
 - Use English for source-code identifiers and Indonesian for user-facing messages and project explanations.
 - Prefer the simplest implementation that preserves business correctness, data integrity, and testability.
+- Apply Clean Code, separation of concerns, SRP, DRY, KISS, and YAGNI pragmatically. Use descriptive names, named domain limits, and small testable functions. Keep complex business rules in services and centralize error handling. Introduce abstractions only for a concrete need.
+- Consult current official documentation for the installed dependency versions. Retain JavaScript CommonJS and stable Sequelize 6.
+- The user handles Git manually, including staging, committing, pushing, creating branches, and opening pull requests.
 
 ## Database and Environment Safety
 
@@ -55,4 +58,4 @@ Do not invent business rules, scoring weights, thresholds, status transitions, o
 
 ## Current Phase Boundary
 
-Phase 01 covers backend initialization, configuration scaffolding, a database-independent health endpoint, documentation, and its automated test. It explicitly excludes business models/migrations, authentication/authorization, application workflows, scoring, frontend work, and running database creation/migration/seeding commands.
+Phase 02 covers the six business tables, Sequelize associations, constraints, demo data, password hashing, and database tests. Work against separate local EduAssist development and test databases. Stop after this phase for review. See `docs/DATABASE.md` for the approved schema.

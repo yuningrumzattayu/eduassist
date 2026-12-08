@@ -4,6 +4,8 @@
 
 This document records the requirements understood for EduAssist after reviewing all project documents available on 8 December 2026.
 
+Phase 02 update: the approved schema now fixes the enum values, score component ranges, scoring-version default, family-data constraints, NISN format, and uniqueness per student/academic year. See [DATABASE.md](DATABASE.md) for these decisions. The initial design questions below record the Phase 01 baseline. Score calculation bands, recommendation thresholds, and workflow transitions remain open.
+
 Source priority:
 
 1. `Take Home Test.pdf` — primary company requirement.

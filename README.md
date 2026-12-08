@@ -2,7 +2,7 @@
 
 EduAssist adalah aplikasi manajemen pengajuan bantuan pendidikan untuk sekolah dengan lebih dari 1.000 siswa. Aplikasi ini dirancang untuk mendigitalisasi administrasi, verifikasi dokumen, dan penilaian awal sebelum survei rumah.
 
-Phase 01 menyiapkan fondasi backend dan endpoint health check. Model bisnis, autentikasi, workflow pengajuan, scoring, dan frontend belum diimplementasikan.
+Phase 02 menyediakan enam tabel PostgreSQL, model Sequelize, dan data demo untuk meninjau pengajuan sebelum verifikasi. Endpoint yang tersedia tetap `GET /api/v1/health`. Schema, kredensial demo, dan panduan DBeaver tersedia di [dokumentasi database](docs/DATABASE.md).
 
 ## Pendekatan
 
@@ -29,10 +29,10 @@ Versi yang digunakan saat inisialisasi: Node.js 24.15.0, npm 11.12.1, dan Postgr
 
    ```bash
    cd server
-   npm install
+   npm ci
    ```
 
-2. Salin template environment:
+2. Jika `server/.env` belum ada, salin template environment:
 
    Git Bash/macOS/Linux:
 
@@ -82,19 +82,27 @@ cd server
 npm test
 ```
 
-Jest dan Supertest menguji Express application secara langsung tanpa membuka port dan tanpa memakai database.
+Jalankan migration pada database test sebelum `npm test`. Jest menggunakan `DB_TEST_NAME` untuk pengujian database dan membatalkan transaksi fixture setelah setiap test. Test health check dapat dijalankan tersendiri dengan `npm test -- health.test.js`.
 
 ## Database scripts
 
-Script berikut sudah disiapkan untuk fase yang mengizinkan pekerjaan database:
+Dari folder `server`, periksa pengaturan PostgreSQL lokal di `.env`. Gunakan nama yang berbeda untuk `DB_NAME` dan `DB_TEST_NAME`. Pada instalasi baru, buat masing-masing database yang belum tersedia.
 
 ```bash
-npm run db:create
-npm run db:migrate
-npm run db:seed
+npm run db:create -- --env development
+npm run db:create -- --env test
 ```
 
-Jangan menjalankannya sebelum `.env` terisi dan fase pengembangan mengizinkan operasi database. Phase 01 tidak membuat model/migration bisnis dan tidak menjalankan ketiga perintah tersebut.
+Terapkan migration, isi data demo di development, lalu jalankan test.
+
+```bash
+npm run db:migrate -- --env development
+npm run db:seed -- --env development
+npm run db:migrate -- --env test
+npm test
+```
+
+CLI mencatat migration dan seeder yang berhasil. Pada workspace ini kedua database sudah dimigrasikan dan development sudah berisi data demo. Di PowerShell dengan pembatasan eksekusi skrip, gunakan `npm.cmd` untuk perintah yang sama.
 
 Konfigurasi Sequelize berada di `server/config/config.js`:
 
@@ -125,11 +133,11 @@ eduassist/
 └── README.md
 ```
 
-## Keterbatasan Phase 01
+## Keterbatasan Phase 02
 
-- Belum ada model, migration, seed data, atau koneksi database pada request path.
+- Seeder menyiapkan metadata SKTM sintetis. Pengajuan awal berstatus `SUBMITTED`; tahap verifikasi dan penilaian menunggu implementasi workflow.
 - Belum ada authentication, authorization, upload dokumen, workflow pengajuan, scoring, survei, keputusan akhir, atau frontend.
 - Aturan scoring, state machine final, permission matrix, dan kebijakan dokumen masih memerlukan keputusan bisnis.
 - Deployment publik tidak disiapkan karena tidak diwajibkan oleh take-home test.
 
-Potensi pengembangan selanjutnya dijabarkan sebagai open decisions di `docs/REQUIREMENTS.md` dan harus dikerjakan setelah review Phase 01.
+Keputusan bisnis yang masih terbuka dirangkum di `docs/REQUIREMENTS.md`.

@@ -1,0 +1,227 @@
+[
+  {
+    "name": "Alya Permata",
+    "nisn": "0260000001",
+    "className": "X-A",
+    "address": "Jl. Kenanga No. 3, Desa Contoh",
+    "application": {
+      "monthlyIncome": 0,
+      "familyMembers": 4,
+      "dependents": 2,
+      "employmentStatus": "UNEMPLOYED",
+      "housingStatus": "TEMPORARY"
+    }
+  },
+  {
+    "name": "Bima Nugraha",
+    "nisn": "0260000002",
+    "className": "XI-B",
+    "address": "Jl. Melati No. 4, Desa Contoh",
+    "application": {
+      "monthlyIncome": 1350000,
+      "familyMembers": 3,
+      "dependents": 1,
+      "employmentStatus": "INFORMAL",
+      "housingStatus": "RENT"
+    }
+  },
+  {
+    "name": "Citra Wulandari",
+    "nisn": "0260000003",
+    "className": "XII-C",
+    "address": "Jl. Cempaka No. 5, Desa Contoh",
+    "application": {
+      "monthlyIncome": 3100000,
+      "familyMembers": 6,
+      "dependents": 4,
+      "employmentStatus": "PERMANENT",
+      "housingStatus": "OWNED"
+    }
+  },
+  {
+    "name": "Damar Pratama",
+    "nisn": "0260000004",
+    "className": "X-B",
+    "address": "Jl. Teratai No. 6, Desa Contoh",
+    "application": {
+      "monthlyIncome": 900000,
+      "familyMembers": 5,
+      "dependents": 3,
+      "employmentStatus": "INFORMAL",
+      "housingStatus": "TEMPORARY"
+    }
+  },
+  {
+    "name": "Elin Puspita",
+    "nisn": "0260000005",
+    "className": "X-A",
+    "address": "Jl. Anggrek No. 7, Desa Contoh",
+    "application": {
+      "monthlyIncome": 2400000,
+      "familyMembers": 2,
+      "dependents": 0,
+      "employmentStatus": "UNEMPLOYED",
+      "housingStatus": "RENT"
+    }
+  },
+  {
+    "name": "Farhan Putra",
+    "nisn": "0260000006",
+    "className": "XI-B",
+    "address": "Jl. Kenanga No. 8, Desa Contoh",
+    "application": {
+      "monthlyIncome": 1800000,
+      "familyMembers": 4,
+      "dependents": 2,
+      "employmentStatus": "INFORMAL",
+      "housingStatus": "OWNED"
+    }
+  },
+  {
+    "name": "Gita Lestari",
+    "nisn": "0260000007",
+    "className": "XII-C",
+    "address": "Jl. Melati No. 9, Desa Contoh",
+    "application": {
+      "monthlyIncome": 2750000,
+      "familyMembers": 3,
+      "dependents": 1,
+      "employmentStatus": "PERMANENT",
+      "housingStatus": "TEMPORARY"
+    }
+  },
+  {
+    "name": "Hana Utami",
+    "nisn": "0260000008",
+    "className": "X-B",
+    "address": "Jl. Cempaka No. 10, Desa Contoh",
+    "application": {
+      "monthlyIncome": 0,
+      "familyMembers": 6,
+      "dependents": 4,
+      "employmentStatus": "INFORMAL",
+      "housingStatus": "RENT"
+    }
+  },
+  {
+    "name": "Ilham Saputra",
+    "nisn": "0260000009",
+    "className": "X-A",
+    "address": "Jl. Teratai No. 11, Desa Contoh",
+    "application": {
+      "monthlyIncome": 1350000,
+      "familyMembers": 5,
+      "dependents": 3,
+      "employmentStatus": "UNEMPLOYED",
+      "housingStatus": "OWNED"
+    }
+  },
+  {
+    "name": "Jihan Safira",
+    "nisn": "0260000010",
+    "className": "XI-B",
+    "address": "Jl. Anggrek No. 12, Desa Contoh",
+    "application": {
+      "monthlyIncome": 3100000,
+      "familyMembers": 2,
+      "dependents": 0,
+      "employmentStatus": "INFORMAL",
+      "housingStatus": "TEMPORARY"
+    }
+  },
+  {
+    "name": "Kirana Ayu",
+    "nisn": "0260000011",
+    "className": "XII-C",
+    "address": "Jl. Kenanga No. 13, Desa Contoh",
+    "application": {
+      "monthlyIncome": 900000,
+      "familyMembers": 4,
+      "dependents": 2,
+      "employmentStatus": "PERMANENT",
+      "housingStatus": "RENT"
+    }
+  },
+  {
+    "name": "Lintang Sari",
+    "nisn": "0260000012",
+    "className": "X-B",
+    "address": "Jl. Melati No. 14, Desa Contoh",
+    "application": {
+      "monthlyIncome": 2400000,
+      "familyMembers": 3,
+      "dependents": 1,
+      "employmentStatus": "INFORMAL",
+      "housingStatus": "OWNED"
+    }
+  },
+  {
+    "name": "Mira Kartika",
+    "nisn": "0260000013",
+    "className": "X-A",
+    "address": "Jl. Cempaka No. 15, Desa Contoh",
+    "application": {
+      "monthlyIncome": 1800000,
+      "familyMembers": 6,
+      "dependents": 4,
+      "employmentStatus": "UNEMPLOYED",
+      "housingStatus": "TEMPORARY"
+    }
+  },
+  {
+    "name": "Nanda Pertiwi",
+    "nisn": "0260000014",
+    "className": "XI-B",
+    "address": "Jl. Teratai No. 16, Desa Contoh",
+    "application": {
+      "monthlyIncome": 2750000,
+      "familyMembers": 5,
+      "dependents": 3,
+      "employmentStatus": "INFORMAL",
+      "housingStatus": "RENT"
+    }
+  },
+  {
+    "name": "Omar Hidayat",
+    "nisn": "0260000015",
+    "className": "XII-C",
+    "address": "Jl. Anggrek No. 17, Desa Contoh",
+    "application": {
+      "monthlyIncome": 0,
+      "familyMembers": 2,
+      "dependents": 0,
+      "employmentStatus": "PERMANENT",
+      "housingStatus": "OWNED"
+    }
+  },
+  {
+    "name": "Putri Maharani",
+    "nisn": "0260000016",
+    "className": "X-B",
+    "address": "Jl. Kenanga No. 18, Desa Contoh"
+  },
+  {
+    "name": "Raka Wicaksono",
+    "nisn": "0260000017",
+    "className": "X-A",
+    "address": "Jl. Melati No. 19, Desa Contoh"
+  },
+  {
+    "name": "Salsa Amelia",
+    "nisn": "0260000018",
+    "className": "XI-B",
+    "address": "Jl. Cempaka No. 20, Desa Contoh"
+  },
+  {
+    "name": "Tara Widya",
+    "nisn": "0260000019",
+    "className": "XII-C",
+    "address": "Jl. Teratai No. 21, Desa Contoh"
+  },
+  {
+    "name": "Vino Prakoso",
+    "nisn": "0260000020",
+    "className": "X-B",
+    "address": "Jl. Anggrek No. 22, Desa Contoh"
+  }
+]
