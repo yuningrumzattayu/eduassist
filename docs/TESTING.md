@@ -1,0 +1,40 @@
+# Hasil final integration testing
+
+Pemeriksaan Phase 09 dilakukan pada 8 Desember 2026 di Windows dengan PostgreSQL lokal, Node 24, Chrome headless, backend `localhost:3000` dan frontend `localhost:5173`. Test backend menggunakan database test terpisah.
+
+| Skenario | Expected result | Actual result dan evidence | Status |
+| --- | --- | --- | --- |
+| Backend automated tests | Semua unit/integration test lulus pada database test | `npm test`: 7 suite, 103 lulus, 0 gagal | PASS |
+| Frontend lint dan production build | Source lolos ESLint dan Vite menghasilkan build | `npm run lint` dan `npm run build` exit 0 setelah perbaikan CSS | PASS |
+| Login, logout, reload sesi dan protected routes | Empat role masuk ke beranda role, sesi dipulihkan, akses role lain ditolak, logout menghapus sesi | Empat test Chrome dalam `auth.spec.js` lulus; token invalid juga kembali ke login | PASS |
+| Menu desktop dan mobile | Semua menu role terbuka ke halaman yang sesuai, tanpa placeholder aktif atau overflow halaman | Delapan test navigasi pada desktop 1280px dan mobile 390px lulus setelah perbaikan CSS; tidak ada exception JavaScript | PASS |
+| Form, profil, daftar, dashboard dan filter | Data nyata dimuat dan validasi jelas | Dua test `pages.spec.js` dan tiga test `assessment-pages.spec.js` lulus, termasuk filter, validasi dan detail mobile | PASS |
+| Loading, empty, error dan retry | Tampilan memberi status yang sesuai dan retry memuat ulang | Test read-only menunda GET nyata, mencari ranking kosong, serta mensimulasikan HTTP 500 dan melakukan retry ke API asli | PASS |
+| Double submission | Tombol disabled selama request dan hanya satu POST dikirim | Test mengintersepsi POST dengan respons 409 tertunda; satu request tercatat, tanpa mutasi database | PASS |
+| Student → operator workflow | Pengajuan, revisi, perbaikan, resubmit, verifikasi dan scoring berakhir ASSESSED | Bukti browser Phase 08B pada pengajuan sintetis ID 16 dan 17; backend tests saat ini lulus. Workflow mutasi tidak diulang pada Phase 09 | PASS (evidence sebelumnya) |
+| Assessor → admin workflow | Ranking, detail, rekomendasi, survei dan keputusan menghasilkan status akhir | Bukti browser Phase 08C pada ID 16 hingga APPROVED; backend tests saat ini lulus. Mutasi tidak diulang pada Phase 09 | PASS (evidence sebelumnya) |
+| Ranking, seri dan pagination | Skor diurutkan benar dan peringkat dihitung sebelum pagination | Backend `assessment.test.js` mencakup seri 1,2,2,4 dan filter; browser membaca ranking/filter | PASS |
+| API authorization, ownership dan password | Token diperlukan, role/ownership dibatasi, response tidak memuat hash | Backend tests dan test HTTP baca lintas role pada 10 endpoint, contoh 401/403 serta respons tanpa field password/hash lulus | PASS |
+| Kredensial dan mass assignment | Secret di environment; field internal ditolak | Review source dan backend tests. Password dalam seeder adalah kredensial demo sintetis yang didokumentasikan. Tidak ada nilai DB password/JWT secret asli yang dicatat | PASS |
+| Database terpisah | Test tidak memakai database development | Konfigurasi memisahkan `DB_NAME` dan `DB_TEST_NAME`; integration tests memeriksa `current_database()` sebelum fixture | PASS |
+| VS Code Problems | Periksa diagnostics editor aktual | Panel/editor diagnostics tidak tersedia di sesi. ESLint frontend dan build lulus sebagai pemeriksaan source terpisah | NOT TESTED |
+
+## Jumlah pengujian
+
+- Backend: 103 test lulus, 0 gagal.
+- Browser pada Phase 09: 23 test lulus, 0 gagal pada run final. Ini mencakup 11 test baca/auth yang sudah ada dan 12 test read-only baru. Test browser memakai akun demo dan tidak mengubah data bisnis development pada Phase 09.
+- Dua alur browser yang memodifikasi development tidak dijalankan ulang. Hasil Phase 08B/08C dan perubahan data sintetis dicatat di [client/README.md](../client/README.md).
+- Lint dan build adalah pemeriksaan terpisah dari jumlah test.
+
+## Bug yang ditemukan dan diperbaiki
+
+Pada layar mobile 390px, header tabel yang mengandung teks `sr-only` menyebabkan lebar dokumen menjadi 614px pada daftar staf. Header tabel sekarang menjadi containing block bagi teks tersebut sehingga tabel tetap dapat digeser di dalam kontainernya. Test regresi `integration-readonly.spec.js` memeriksa seluruh menu empat role pada desktop dan mobile. Run awal memperlihatkan 3 kegagalan mobile, dan run final lulus.
+
+## Keterbatasan
+
+- Test browser mutasi Phase 08B dan 08C tidak dijalankan ulang pada Phase 09 sesuai batas data development. Pengujian skenario mutasi baru melalui browser pada database test terisolasi tidak dilakukan.
+- Pemeriksaan console pada test autentikasi menangkap console error dan exception; pengujian navigasi baru memeriksa exception JavaScript. Respons 500 dan 409 pada test state disimulasikan melalui intersepsi browser dan tidak dikirim ke backend.
+- Tidak dilakukan audit keamanan menyeluruh, load/performance testing untuk lebih dari 1.000 siswa, pengujian browser selain Chrome, atau pengujian alat bantu aksesibilitas.
+- `PlaceholderPage.jsx` masih ada sebagai file yang tidak dirujuk router aktif. Seluruh tautan menu yang diuji menampilkan halaman aktif.
+- Nama database yang berbeda diverifikasi oleh konfigurasi dan test; hal ini tidak membuktikan seluruh kemungkinan konfigurasi alias/server yang dapat diatur pengguna di masa depan.
+- Token tersimpan di localStorage dan memiliki risiko XSS sebagaimana dijelaskan di [client/README.md](../client/README.md). Data akun demo dan SKTM merupakan data sintetis.
