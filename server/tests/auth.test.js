@@ -11,7 +11,7 @@ const errorHandler = require('../middlewares/errorHandler');
 let user;
 let token;
 const password = 'TestPassword123!';
-const email = 'auth-fixture@integration.test';
+const email = `auth-${require('node:crypto').randomUUID()}@integration.test`;
 
 beforeAll(async () => {
   process.env.JWT_SECRET = 'test-only-secret-for-auth';

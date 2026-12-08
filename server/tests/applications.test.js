@@ -3,6 +3,9 @@ const app = require('../app');
 const { sequelize, User, Student, Application, Document, Assessment } = require('../models');
 const config = require('../config/config');
 const { signToken } = require('../helpers/jwt');
+const { randomUUID, randomInt } = require('node:crypto');
+const fixtureId = randomUUID();
+const nisnBase = randomInt(100000000, 999999999);
 
 const users = [];
 const students = [];
@@ -18,9 +21,9 @@ beforeAll(async () => {
   expect(database).toBe(config.test.database);
   expect(database).not.toBe(config.development.database);
   for (const [index, role] of ['STUDENT', 'STUDENT', 'OPERATOR', 'ADMIN', 'ASSESSOR'].entries()) {
-    const user = await User.create({ name: 'Phase Four ' + index, email: 'phase4-' + index + '@integration.test', password: 'TestPass123!', role });
+    const user = await User.create({ name: 'Phase Four ' + index, email: 'phase4-' + fixtureId + '-' + index + '@integration.test', password: 'TestPass123!', role });
     users.push(user);
-    if (role === 'STUDENT') students.push(await Student.create({ userId: user.id, nisn: '900000000' + index, className: 'X A', address: 'Alamat uji' }));
+    if (role === 'STUDENT') students.push(await Student.create({ userId: user.id, nisn: String(nisnBase) + index, className: 'X A', address: 'Alamat uji' }));
   }
   [studentToken, otherToken, operatorToken, adminToken, assessorToken] = users.map(user => signToken(user.id));
 });
@@ -47,6 +50,8 @@ test('pengajuan, daftar, revisi, perbaikan, resubmit, dan verifikasi', async () 
 
   expect((await request(app).post('/api/v1/applications').set(auth(studentToken)).send(input)).status).toBe(409);
   expect((await request(app).get('/api/v1/applications/' + application.id).set(auth(otherToken))).status).toBe(403);
+  expect((await request(app).patch('/api/v1/applications/' + application.id).set(auth(otherToken)).send({ monthlyIncome: 2 })).status).toBe(403);
+  expect((await request(app).patch('/api/v1/applications/' + application.id + '/resubmit').set(auth(otherToken))).status).toBe(403);
   expect((await request(app).patch('/api/v1/applications/' + application.id).set(auth(studentToken)).send({ monthlyIncome: 2 })).status).toBe(409);
   expect((await request(app).patch('/api/v1/applications/' + application.id + '/verify').set(auth(studentToken))).status).toBe(403);
   expect((await request(app).patch('/api/v1/applications/' + application.id + '/revise').set(auth(operatorToken)).send({ verificationNotes: '' })).status).toBe(400);
@@ -67,6 +72,7 @@ test('pengajuan, daftar, revisi, perbaikan, resubmit, dan verifikasi', async () 
   const updated = await request(app).patch('/api/v1/applications/' + application.id).set(auth(studentToken)).send({ monthlyIncome: 900000, document: { fileName: 'baru.pdf' } });
   expect(updated.status).toBe(200);
   expect(updated.body.data.application.documents[0].fileName).toBe('baru.pdf');
+  expect((await request(app).patch('/api/v1/applications/' + application.id).set(auth(studentToken)).send({ status: 'APPROVED', decidedBy: users[3].id })).status).toBe(400);
   expect((await request(app).patch('/api/v1/applications/' + application.id + '/resubmit').set(auth(studentToken))).body.data.application.status).toBe('SUBMITTED');
   const verified = await request(app).patch('/api/v1/applications/' + application.id + '/verify').set(auth(operatorToken));
   expect(verified.status).toBe(200);

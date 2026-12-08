@@ -5,6 +5,9 @@ const config = require('../config/config');
 const { signToken } = require('../helpers/jwt');
 const scoring = require('../services/scoringService');
 const { backfillVerified } = require('../services/backfillVerified');
+const { randomUUID, randomInt } = require('node:crypto');
+const fixtureId = randomUUID();
+const nisnBase = randomInt(100000000, 999999999);
 
 const users = [];
 const students = [];
@@ -19,9 +22,9 @@ beforeAll(async () => {
   expect(database).toBe(config.test.database);
   expect(database).not.toBe(config.development.database);
   for (const [i, role] of ['STUDENT','OPERATOR','ASSESSOR','ADMIN'].entries()) {
-    const user = await User.create({ name: 'Scoring Test ' + i, email: 'score-fixture-' + i + '@integration.test', password: 'TestPassword123!', role });
+    const user = await User.create({ name: 'Scoring Test ' + i, email: 'score-' + fixtureId + '-' + i + '@integration.test', password: 'TestPassword123!', role });
     users.push(user);
-    if (role === 'STUDENT') students.push(await Student.create({ userId: user.id, nisn: '9100000000', className: 'X A', address: 'Alamat uji' }));
+    if (role === 'STUDENT') students.push(await Student.create({ userId: user.id, nisn: String(nisnBase) + '0', className: 'X A', address: 'Alamat uji' }));
   }
   tokens = Object.fromEntries(users.map(user => [user.role, signToken(user.id)]));
 });
@@ -76,9 +79,9 @@ test('ranking seri sebelum pagination, filter, dan izin', async () => {
   ];
   // Unique student/year constraint requires distinct students for the same year.
   for (let i = 0; i < data.length; i++) {
-    const user = await User.create({ name: 'Rank ' + i, email: 'rank-fixture-' + i + '@integration.test', password: 'TestPass123!', role: 'STUDENT' });
+    const user = await User.create({ name: 'Rank ' + i, email: 'rank-' + fixtureId + '-' + i + '@integration.test', password: 'TestPass123!', role: 'STUDENT' });
     users.push(user);
-    const student = await Student.create({ userId: user.id, nisn: '920000000' + i, className: 'X', address: 'Uji' });
+    const student = await Student.create({ userId: user.id, nisn: String(nisnBase) + (i + 1), className: 'X', address: 'Uji' });
     students.push(student);
     const application = await Application.create({ ...economics, studentId: student.id, academicYear: '2083/2084', status: 'ASSESSED' });
     ids.push(application.id);

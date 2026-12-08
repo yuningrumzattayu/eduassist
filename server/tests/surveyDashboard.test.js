@@ -10,6 +10,9 @@ const {
 } = require("../models");
 const config = require("../config/config");
 const { signToken } = require("../helpers/jwt");
+const { randomUUID, randomInt } = require("node:crypto");
+const fixtureId = randomUUID();
+const nisn = String(randomInt(1000000000, 2147483647));
 
 const users = [];
 let student;
@@ -44,7 +47,7 @@ beforeAll(async () => {
   ].entries()) {
     const user = await User.create({
       name: "Phase Six " + i,
-      email: "phase6-fixture-" + i + "@integration.test",
+      email: "phase6-" + fixtureId + "-" + i + "@integration.test",
       password: "TestPassword123!",
       role,
     });
@@ -52,7 +55,7 @@ beforeAll(async () => {
     if (role === "STUDENT")
       student = await Student.create({
         userId: user.id,
-        nisn: "9300000000",
+        nisn,
         className: "X A",
         address: "Alamat uji",
       });

@@ -10,6 +10,8 @@ Phase 05 menambahkan scoring, ranking, dan rekomendasi. Aturan demonstrasi serta
 
 Phase 06 menambahkan pencatatan survei, keputusan akhir, dan ringkasan dashboard. Lihat [kontrak API survei dan dashboard](docs/SURVEY_DASHBOARD_API.md).
 
+Referensi seluruh endpoint backend untuk integrasi frontend tersedia di [API.md](docs/API.md).
+
 ## Pendekatan
 
 - Backend berbentuk layered monolith dengan REST API di bawah `/api/v1`.
@@ -17,7 +19,7 @@ Phase 06 menambahkan pencatatan survei, keputusan akhir, dan ringkasan dashboard
 - PostgreSQL dikonfigurasi melalui Sequelize CLI dan environment variables.
 - Database development dan test menggunakan nama berbeda untuk mencegah test otomatis menyentuh data development.
 - Health check tidak bergantung pada koneksi database.
-- Penilaian pada fase berikutnya harus menggunakan weighted rule-based scoring yang transparan. Bobot dan threshold belum ditetapkan karena belum ada aturan bisnis yang disetujui.
+- Penilaian menggunakan weighted rule-based scoring versi 1.0 dengan bobot demonstrasi yang dijelaskan di `docs/SCORING.md`.
 
 Ringkasan requirement dan keputusan yang masih terbuka tersedia di [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md).
 
@@ -88,7 +90,7 @@ cd server
 npm test
 ```
 
-Jalankan migration pada database test sebelum `npm test`. Jest menggunakan `DB_TEST_NAME` untuk pengujian database dan membatalkan transaksi fixture setelah setiap test. Test health check dapat dijalankan tersendiri dengan `npm test -- health.test.js`.
+Jalankan migration pada database test sebelum `npm test`. Jest menggunakan `DB_TEST_NAME`. Test model menggunakan transaksi yang di-rollback, sedangkan test integrasi membersihkan fixture yang dibuat setelah suite selesai. Test health check dapat dijalankan tersendiri dengan `npm test -- health.test.js`.
 
 ## Database scripts
 
@@ -141,7 +143,7 @@ eduassist/
 
 ## Keterbatasan Phase 02
 
-- Seeder menyiapkan metadata SKTM sintetis. Pengajuan awal berstatus `SUBMITTED`; tahap verifikasi dan penilaian menunggu implementasi workflow.
+- Seeder menyiapkan metadata SKTM sintetis. Pengajuan demo awal berstatus `SUBMITTED`.
 - Login, authorization, pengajuan, scoring, survei, keputusan akhir, dan ringkasan dashboard telah tersedia. Dokumen masih menggunakan metadata simulasi dan frontend belum tersedia.
 - Aturan scoring, state machine final, permission matrix, dan kebijakan dokumen masih memerlukan keputusan bisnis.
 - Deployment publik tidak disiapkan karena tidak diwajibkan oleh take-home test.
