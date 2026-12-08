@@ -12,6 +12,8 @@ Phase 06 menambahkan pencatatan survei, keputusan akhir, dan ringkasan dashboard
 
 Referensi seluruh endpoint backend untuk integrasi frontend tersedia di [API.md](docs/API.md).
 
+Fondasi frontend dan petunjuk menjalankannya tersedia di [client/README.md](client/README.md).
+
 ## Pendekatan
 
 - Backend berbentuk layered monolith dengan REST API di bawah `/api/v1`.
@@ -144,7 +146,7 @@ eduassist/
 ## Keterbatasan Phase 02
 
 - Seeder menyiapkan metadata SKTM sintetis. Pengajuan demo awal berstatus `SUBMITTED`.
-- Login, authorization, pengajuan, scoring, survei, keputusan akhir, dan ringkasan dashboard telah tersedia. Dokumen masih menggunakan metadata simulasi dan frontend belum tersedia.
+- Login, authorization, pengajuan, scoring, survei, keputusan akhir, dan ringkasan dashboard backend telah tersedia. Dokumen masih menggunakan metadata simulasi. Frontend Phase 08A menyediakan autentikasi dan layout, sedangkan halaman proses bisnis masih berupa placeholder.
 - Aturan scoring, state machine final, permission matrix, dan kebijakan dokumen masih memerlukan keputusan bisnis.
 - Deployment publik tidak disiapkan karena tidak diwajibkan oleh take-home test.
 
