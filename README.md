@@ -143,9 +143,6 @@ Ini adalah MVP, **belum production-ready**. Validasi dokumen masih simulasi dan 
 
 Pengembangan berikutnya dapat mencakup konfigurasi kriteria scoring, upload dan verifikasi dokumen nyata, audit trail, optimasi performa, deployment dan CI/CD, serta penguatan keamanan untuk produksi.
 
-## AI-assisted development
-
-Codex digunakan untuk membantu implementasi, debugging, dan pengujian. Technical guidelines take-home test memperbolehkan penggunaan AI; hasil tetap harus dinilai berdasarkan implementasi dan evidence yang tersedia.
 
 ## Struktur proyek
 
