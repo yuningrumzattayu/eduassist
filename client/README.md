@@ -37,13 +37,18 @@ npm run lint
 npm run build
 npm run test:browser
 ```
+Browser testing menggunakan Playwright, Chrome lokal, dan akun demo. Pastikan backend berjalan pada port 3000 dan frontend pada port 5173 sebelum menjalankan pengujian.
 
-Test browser menggunakan Chrome lokal dan akun demo yang disebutkan di atas. Jalankan backend pada port 3000 dan Vite pada port 5173 terlebih dahulu. Test `student-operator.spec.js` membuat pengajuan sintetis dan assessment di database development setiap kali dijalankan. Test memilih tahun ajaran acak dan memeriksa bahwa tahun tersebut belum digunakan oleh siswa demo sebelum membuat pengajuan.
+### Browser Testing Notes
 
-Test `assessor-admin.spec.js` melakukan perubahan status dan memerlukan opt-in `RUN_PHASE08C_MUTATION=1` serta pengajuan sintetis ID 16 bertahun ajaran `2098/2099` dalam status `ASSESSED`. Pengajuan tersebut telah diproses pada validasi ini, sehingga prasyarat tersebut tidak lagi terpenuhi. Test membaca halaman assessment dan dashboard tanpa perubahan tersedia dalam `assessment-pages.spec.js`.
+- `student-operator.spec.js` menguji alur pengajuan, revisi, resubmission, verifikasi, dan automated scoring. Pengujian ini membuat data sintetis pada database development dengan tahun ajaran unik.
+- `assessor-admin.spec.js` menguji rekomendasi, pencatatan survei, dan keputusan akhir. Pengujian mutasi memerlukan opt-in `RUN_PHASE08C_MUTATION=1` serta pengajuan sintetis ID 16, tahun ajaran `2098/2099`, dengan status `ASSESSED`. Fixture tersebut telah diproses pada pengujian sebelumnya sehingga prasyarat perlu disiapkan kembali sebelum menjalankan test.
+- `assessment-pages.spec.js` menyediakan pengujian halaman penilaian dan dashboard tanpa melakukan perubahan data bisnis.
 
-Pada validasi Phase 08B tanggal 8 Desember 2026, dua pengajuan sintetis dibuat untuk siswa `0260000001`: ID 16 tahun `2098/2099` dan ID 17 tahun `8629/8630`. Keduanya diminta revisi, diperbaiki, dikirim ulang, dan diverifikasi oleh operator demo. Status akhirnya `ASSESSED`, masing-masing dengan assessment skor 85 dan metadata SKTM `sktm-uji-08b-perbaikan.pdf`. Percobaan pertama selesai pada backend tetapi test berhenti karena selector status cocok dengan dua elemen. Data tersebut tetap tersimpan untuk review.
+Pengujian browser yang melakukan mutasi data sebaiknya dijalankan pada environment khusus pengujian, bukan production.
 
-Pada validasi Phase 08C, pengajuan sintetis ID 16 diteruskan dari `ASSESSED` menjadi `RECOMMENDED`, `SURVEY_COMPLETED`, dan `APPROVED`. Assessor demo mencatat rekomendasi dan survei ID 1 bertanggal 8 Desember 2026 dengan rekomendasi `RECOMMENDED` dan temuan sintetis. Admin demo menyetujui pengajuan dengan catatan uji. Pengajuan ID 17 tetap `ASSESSED`.
+Hasil pengujian, skenario, dan keterbatasan tersedia pada [Software Testing Report](../docs/TESTING.md).
 
-Dependensi UI dikonfigurasi melalui `components.json` dengan `tsx: false`. Alias `@` menunjuk ke `src`. Komponen UI menggunakan JavaScript/JSX.
+### UI Configuration
+
+Komponen UI dikonfigurasi melalui `components.json` dengan `tsx: false`. Seluruh komponen menggunakan JavaScript/JSX, dengan alias `@` yang mengarah ke direktori `src`.
