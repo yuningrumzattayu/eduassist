@@ -7,6 +7,7 @@ const scoring = require('../services/scoringService');
 const { backfillVerified } = require('../services/backfillVerified');
 const { randomUUID, randomInt } = require('node:crypto');
 const fixtureId = randomUUID();
+const fixtureYear = year => `${year}-${fixtureId}`;
 const nisnBase = randomInt(100000000, 999999999);
 
 const users = [];
@@ -37,7 +38,7 @@ afterAll(async () => {
   await sequelize.close();
 });
 async function makeApplication(year, status = 'SUBMITTED', values = {}) {
-  const application = await Application.create({ ...economics, ...values, studentId: students[0].id, academicYear: year, status });
+  const application = await Application.create({ ...economics, ...values, studentId: students[0].id, academicYear: fixtureYear(year), status });
   ids.push(application.id);
   await Document.create({ applicationId: application.id, documentType: 'SKTM', fileName: 'sktm.pdf' });
   return application;
@@ -71,6 +72,7 @@ test('assessment yang sudah ada tidak ditimpa', async () => {
   expect((await application.reload()).status).toBe('SUBMITTED');
 });
 test('ranking seri sebelum pagination, filter, dan izin', async () => {
+  const academicYear = fixtureYear('2083/2084');
   const data = [
     { incomeScore: 40, dependentScore: 25, employmentScore: 20, housingScore: 15, totalScore: 100 },
     { incomeScore: 40, dependentScore: 20, employmentScore: 15, housingScore: 10, totalScore: 85 },
@@ -83,20 +85,20 @@ test('ranking seri sebelum pagination, filter, dan izin', async () => {
     users.push(user);
     const student = await Student.create({ userId: user.id, nisn: String(nisnBase) + (i + 1), className: 'X', address: 'Uji' });
     students.push(student);
-    const application = await Application.create({ ...economics, studentId: student.id, academicYear: '2083/2084', status: 'ASSESSED' });
+    const application = await Application.create({ ...economics, studentId: student.id, academicYear, status: 'ASSESSED' });
     ids.push(application.id);
     await Assessment.create({ applicationId: application.id, ...data[i] });
   }
   const path = '/api/v1/assessments/rankings';
-  const first = await request(app).get(path).query({ academicYear: '2083/2084', page: 1, limit: 2 }).set(auth(tokens.ASSESSOR));
-  const second = await request(app).get(path).query({ academicYear: '2083/2084', page: 2, limit: 2 }).set(auth(tokens.ADMIN));
+  const first = await request(app).get(path).query({ academicYear, page: 1, limit: 2 }).set(auth(tokens.ASSESSOR));
+  const second = await request(app).get(path).query({ academicYear, page: 2, limit: 2 }).set(auth(tokens.ADMIN));
   expect(first.status).toBe(200);
   expect(second.status).toBe(200);
   expect([...first.body.data.rankings, ...second.body.data.rankings].map(row => row.rank)).toEqual([1,2,2,4]);
   expect(first.body.data.pagination.total).toBe(4);
   expect((await request(app).get(path).set(auth(tokens.STUDENT))).status).toBe(403);
   expect((await request(app).get(path).set(auth(tokens.OPERATOR))).status).toBe(403);
-  const beyond = await request(app).get(path).query({ academicYear: '2083/2084', page: 9 }).set(auth(tokens.ADMIN));
+  const beyond = await request(app).get(path).query({ academicYear, page: 9 }).set(auth(tokens.ADMIN));
   expect(beyond.body.data.pagination.total).toBe(4);
   expect(JSON.stringify(first.body)).not.toContain('password');
 });

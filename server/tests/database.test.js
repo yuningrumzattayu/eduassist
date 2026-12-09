@@ -2,9 +2,11 @@ const { ValidationError } = require('sequelize');
 const { sequelize, User, Student, Application, Assessment, Document, Survey } = require('../models');
 const config = require('../config/config');
 const { verifyPassword } = require('../helpers/bcrypt');
+const { randomUUID, randomInt } = require('node:crypto');
+const fixtureId = randomUUID();
 
-const account = { name: 'Siswa Uji', email: 'fixture@integration.test', password: 'Fixture2026!', role: 'STUDENT' };
-const profile = { nisn: '0012345678', className: 'X-A', address: 'Alamat sintetis' };
+const account = { name: 'Siswa Uji', email: `fixture-${fixtureId}@integration.test`, password: 'Fixture2026!', role: 'STUDENT' };
+const profile = { nisn: String(randomInt(1000000000, 2147483647)), className: 'X-A', address: 'Alamat sintetis' };
 const submission = {
   academicYear: '2026/2027', monthlyIncome: 0, familyMembers: 3, dependents: 2,
   employmentStatus: 'INFORMAL', housingStatus: 'RENT',
@@ -67,7 +69,7 @@ describe('Integritas PostgreSQL', () => {
   test('relasi siswa, dokumen, penilaian, survei, dan staf memakai FK yang sesuai', async () => {
     expect(application.status).toBe('SUBMITTED');
     const staff = await User.bulkCreate(['ASSESSOR', 'ADMIN', 'OPERATOR'].map(role => ({
-      ...account, role, email: role.toLowerCase() + '@integration.test',
+      ...account, role, email: role.toLowerCase() + '-' + fixtureId + '@integration.test',
     })), { transaction });
     const [assessor, admin, operator] = staff;
     await application.update({ verifiedBy: operator.id, decidedBy: admin.id }, { transaction });
@@ -93,7 +95,7 @@ describe('Integritas PostgreSQL', () => {
     const retry = User.build(account);
     await expect(sequelize.transaction({ transaction }, savepoint =>
       retry.save({ transaction: savepoint }))).rejects.toMatchObject({ original: { code: '23505' } });
-    retry.email = 'retry@integration.test';
+    retry.email = `retry-${fixtureId}@integration.test`;
     await retry.save({ transaction });
     expect(await verifyPassword(account.password, retry.password)).toBe(true);
   });

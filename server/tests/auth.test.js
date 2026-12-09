@@ -37,7 +37,7 @@ test('login mengembalikan token dan profil tanpa password', async () => {
   expect(jwt.decode(response.body.data.token).exp).toBeGreaterThan(jwt.decode(response.body.data.token).iat);
 });
 
-test.each([{ email, password: 'salah' }, { email: 'unknown@integration.test', password }])('kredensial salah menghasilkan 401', async input => {
+test.each([{ email, password: 'salah' }, { email: `unknown-${require('node:crypto').randomUUID()}@integration.test`, password }])('kredensial salah menghasilkan 401', async input => {
   const response = await request(app).post('/api/v1/auth/login').send(input);
   expect(response.status).toBe(401);
   expect(response.body.message).toBe('Email atau password salah');

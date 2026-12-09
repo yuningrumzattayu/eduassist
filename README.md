@@ -128,7 +128,7 @@ npx playwright test tests/auth.spec.js tests/pages.spec.js tests/assessment-page
 
 Jangan menjalankan seluruh `npm run test:browser` pada database development tanpa memahami dampaknya: suite student/operator membuat pengajuan dan assessment; suite assessor/admin memerlukan opt-in dan fixture khusus. Lihat [client/README.md](client/README.md).
 
-Pada validasi Phase 09, 23 browser test Chrome lulus; dua alur mutasi memakai bukti browser sebelumnya. Lint dan build frontend lulus pada Phase 10. Setelah perbaikan isolasi fixture untuk kegagalan yang ditemukan pada Phase 10, dua run backend berurutan masing-masing menghasilkan **103 test lulus, 0 gagal**. Lihat [TESTING.md](docs/TESTING.md) untuk evidence dan batasan.
+Pada validasi Phase 09, 23 browser test Chrome lulus; dua alur mutasi memakai bukti browser sebelumnya. Lint dan build frontend lulus pada Phase 10. Setelah perbaikan isolasi fixture survei dan agregat, tiga run backend berurutan pada 9 Desember 2026 masing-masing menghasilkan **103 test lulus, 0 gagal**. Lihat [TESTING.md](docs/TESTING.md) untuk evidence dan batasan.
 
 ## Asumsi dan keputusan teknis
 

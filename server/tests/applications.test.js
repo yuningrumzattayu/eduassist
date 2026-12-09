@@ -5,13 +5,14 @@ const config = require('../config/config');
 const { signToken } = require('../helpers/jwt');
 const { randomUUID, randomInt } = require('node:crypto');
 const fixtureId = randomUUID();
+const fixtureYear = year => `${year}-${fixtureId}`;
 const nisnBase = randomInt(100000000, 999999999);
 
 const users = [];
 const students = [];
 const applicationIds = [];
 let studentToken, otherToken, operatorToken, adminToken, assessorToken;
-const input = { academicYear: '2090/2091', monthlyIncome: 1200000, familyMembers: 4, dependents: 2,
+const input = { academicYear: fixtureYear('2090/2091'), monthlyIncome: 1200000, familyMembers: 4, dependents: 2,
   employmentStatus: 'INFORMAL', housingStatus: 'RENT', document: { fileName: 'sktm.pdf' } };
 const auth = token => ({ Authorization: 'Bearer ' + token });
 
@@ -90,7 +91,7 @@ test('menolak input invalid, mass assignment, dan SKTM kosong', async () => {
 });
 
 test('verifikasi menolak pengajuan tanpa SKTM', async () => {
-  const application = await Application.create({ ...input, academicYear: '2091/2092', studentId: students[1].id });
+  const application = await Application.create({ ...input, academicYear: fixtureYear('2091/2092'), studentId: students[1].id });
   applicationIds.push(application.id);
   expect((await request(app).patch('/api/v1/applications/' + application.id + '/verify').set(auth(operatorToken))).status).toBe(400);
   expect((await application.reload()).status).toBe('SUBMITTED');
@@ -98,7 +99,7 @@ test('verifikasi menolak pengajuan tanpa SKTM', async () => {
 
 test('dua verifikasi bersamaan hanya memproses satu transisi', async () => {
   const response = await request(app).post('/api/v1/applications').set(auth(otherToken))
-    .send({ ...input, academicYear: '2092/2093' });
+    .send({ ...input, academicYear: fixtureYear('2092/2093') });
   expect(response.status).toBe(201);
   const id = response.body.data.application.id;
   applicationIds.push(id);

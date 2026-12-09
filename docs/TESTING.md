@@ -1,5 +1,13 @@
 # Hasil final integration testing
 
+## Isolasi fixture survei dan agregat
+
+Pada 9 Desember 2026, test `admin mencatat keputusan APPROVED dengan survei valid` di `surveyDashboard.test.js` direproduksi gagal: `totalSurveys` diharapkan 1 tetapi bernilai 2. Pemeriksaan read-only pada database test menemukan pengajuan fixture lama berstatus `SURVEY_COMPLETED` dengan satu survei pada `2076/2077`; pengajuan yang dibuat test menambahkan survei kedua. Query dashboard dengan filter tahun tersebut menghitung kedua survei dengan benar. Asal fixture lama tidak dipastikan dan data tersebut tidak dihapus.
+
+Tahun ajaran fixture kini menyertakan UUID run dan penanda skenario; query dashboard serta ranking menggunakan tahun yang sama dengan fixture. Pemeriksaan suite juga menemukan risiko collision pada ranking bertahun tetap dan email/NISN tetap dalam test integritas; fixture tersebut serta email untuk skenario login yang tidak dikenal dibuat unik. Targeted cleanup berdasarkan ID tetap digunakan, dan business logic tidak diubah. Koneksi aktif database test diperiksa terhadap konfigurasi dan berbeda dari development; tidak ada reset database.
+
+Setelah perbaikan, test terarah lulus. Tiga run `npm test` berurutan masing-masing menghasilkan **7 suite lulus, 103 test lulus, 0 gagal**. Lint, build, dan browser test tidak dijalankan ulang untuk perubahan fixture ini; hasil sebelumnya dicatat di bawah.
+
 ## Investigasi kegagalan test backend
 
 Test `pengajuan, daftar, revisi, perbaikan, resubmit, dan verifikasi` sebelumnya mengharapkan total satu hasil pencarian `Phase Four` pada tahun `2090/2091`, tetapi menerima dua. Pemeriksaan read-only pada database test menemukan satu pengajuan fixture lama yang masih berstatus `SUBMITTED` dan cocok dengan filter tersebut. Pengajuan baru test menjadi hasil kedua. Query dan business logic mengembalikan keduanya dengan benar; penyebabnya adalah isolasi test yang memakai nama pencarian bersama meskipun email fixture sudah unik. Asal fixture lama tidak dipastikan.

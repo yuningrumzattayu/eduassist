@@ -12,6 +12,7 @@ const config = require("../config/config");
 const { signToken } = require("../helpers/jwt");
 const { randomUUID, randomInt } = require("node:crypto");
 const fixtureId = randomUUID();
+const fixtureYear = (year) => `${year}-${fixtureId}`;
 const nisn = String(randomInt(1000000000, 2147483647));
 
 const users = [];
@@ -75,7 +76,7 @@ afterAll(async () => {
 async function makeApplication(year, status) {
   const application = await Application.create({
     ...economics,
-    academicYear: year,
+    academicYear: fixtureYear(year),
     studentId: student.id,
     status,
   });
@@ -379,7 +380,7 @@ test("dashboard agregat dan filter tahun ajaran", async () => {
   for (const role of ["OPERATOR", "ASSESSOR", "ADMIN"]) {
     const response = await request(app)
       .get(path)
-      .query({ academicYear: "2096/2097" })
+      .query({ academicYear: application.academicYear })
       .set(auth(tokens[role]));
     expect(response.status).toBe(200);
     expect(response.body.data.summary).toMatchObject({
@@ -403,7 +404,7 @@ test("dashboard agregat dan filter tahun ajaran", async () => {
   const all = await request(app).get(path).set(auth(tokens.ADMIN));
   const empty = await request(app)
     .get(path)
-    .query({ academicYear: "tahun-kosong" })
+    .query({ academicYear: fixtureYear("tahun-kosong") })
     .set(auth(tokens.ADMIN));
   expect(empty.body.data.summary.totalStudents).toBe(
     all.body.data.summary.totalStudents,
